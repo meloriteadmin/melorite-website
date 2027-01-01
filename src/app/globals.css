@@ -278,7 +278,7 @@ html.lenis, html.lenis body { height: auto; }
   .hero-go:hover > i svg + svg { transform: none; }
   .hero-go:focus-visible { border-radius: 80px; }
   .hero-chip { position: relative; flex: 0 1 124px; height: 56px; border-radius: 80px; overflow: hidden; }
-  .hero-chip img, .hero-thumb img, .bk > img:not([width]), .b-orb img { object-fit: cover; }
+  .hero-chip img, .hero-thumb img { object-fit: cover; }
   .hero-rows { margin: 64px 20px 0; }
   .hero-rows a { display: grid; grid-template-columns: 40px 44px 1fr; align-items: center; gap: 0 16px; padding: 20px 0; border-top: 1px solid rgb(19 19 19 / .14); }
   .hero-rows b { font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
@@ -289,51 +289,44 @@ html.lenis, html.lenis body { height: auto; }
   .hero-row-tag { grid-area: 1 / 3; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; white-space: nowrap; }
   .hero-rows b, .hero-thumb { grid-row: 1 / 3; }
 
-  .blocks { --r: 44px; --g: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); margin: 44px 20px 0; height: 600px; }
-  .blocks-a, .blocks-b { position: relative; display: flex; flex-direction: column; gap: var(--g); min-width: 0; container-type: inline-size; }
-  .bk { position: relative; flex: none; }
-  .b-photo { height: 42%; overflow: hidden; border-radius: var(--r) 0 var(--r) 0; background: #2a3f93; }
-  .b-plus { position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--color-ink); transition: background-color .3s, color .3s, rotate .5s var(--ease-soft); }
-  .b-plus:hover { background: var(--color-brand); color: #fff; rotate: 90deg; }
-  .b-plus svg { width: 20px; height: 20px; }
-  .b-dark { min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px; border-radius: 0 0 var(--r) 0; background: #141a33; color: #fff; font-size: 16px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
-  /* The dark block reaches up around the rounded corner of the picture above it. */
-  .b-dark::before { content: ""; position: absolute; right: 0; bottom: calc(100% - .5px); width: var(--r); height: calc(var(--r) + var(--g)); background: radial-gradient(circle at 0 0, transparent calc(var(--r) + var(--g) - .5px), #141a33 calc(var(--r) + var(--g) + .5px)); }
-  .b-dark > i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-  .b-wave { flex: 1 1 0; overflow: hidden; border-radius: 0 var(--r) 0 0; }
-  .b-top { display: none; border-radius: 0 0 var(--r) 0; background: rgb(255 255 255 / .9); }
-  .blocks-b { padding-top: 40px; }
-  /* The coloured block is cut away around the circle, which overlaps its lower half. */
-  .b-brand { --cut: calc(50cqw + var(--g)); height: calc(150px + 50cqw); padding-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; font-size: 16px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; color: #fff; background: var(--color-brand); border-radius: 0 var(--r) 0 0; mask: radial-gradient(circle at 50% 100%, transparent calc(var(--cut) - .5px), #000 calc(var(--cut) + .5px)); }
-    .b-brand img { width: auto; height: 26px; }
-  .b-orb { flex: none; width: 100cqw; height: 100cqw; margin-top: calc(-50cqw - var(--g)); padding: 9px; border: 1px solid rgb(19 19 19 / .22); border-radius: 50%; }
-  .b-orb > span { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #11162c; box-shadow: 0 26px 44px -18px rgb(20 26 51 / .4); }
-  .core-ball { position: absolute; inset: 0; }
-  .core-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #9fd8ff; }
-  .core-dot { fill: #8ff5ea; stroke: none; }
-  .b-line { position: relative; flex: 1 1 0; width: 1px; min-height: 30px; margin: calc(var(--g) * -1) auto 6px; background: rgb(19 19 19 / .22); }
-  .b-line::after { content: ""; position: absolute; left: -2px; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--color-ink); }
-  .b-note { padding-bottom: 28px; text-align: center; font-size: 15px; line-height: 1.5; }
-  .b-note a:hover { text-decoration: underline; }
-  .b-note a { font-weight: 600; text-underline-offset: 4px; }
+  /* The dial's centre sits on the left edge, so half of it shows. --r is its radius and --active the product it points at. */
+  .dial { --r: 50vw; --step: 15deg; --active: 0; position: relative; height: calc(var(--r) * 2); margin: 60px 0 44px; }
+  .dial-body { position: absolute; left: 0; top: 50%; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); }
+  .dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dial-turn { transform: rotate(calc(var(--active) * 28deg + 2deg)); will-change: transform; }
+  .dial-disc { position: absolute; inset: 30.5%; border-radius: 50%; border: calc(var(--r) * .03) solid var(--color-ink); padding: calc(var(--r) * .05); }
+  .dial-disc::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; transform: rotate(calc(var(--active) * 96deg)); will-change: transform;
+    background: var(--grain), radial-gradient(circle, #0b0d14 0 9%, #3b62c6 9.4% 10.6%, transparent 11%), repeating-radial-gradient(circle, rgb(255 255 255 / .07) 0 1px, transparent 1px 4px), conic-gradient(from 20deg, #11131b, #59627c 9%, #161925 20%, #0d0f16 38%, #4a5270 50%, #141722 62%, #0d0f16 82%, #11131b); }
+  /* Each name ends at the same distance from the ring, with equal steps along the curve. */
+  .dial-item { --a: calc((var(--i) - var(--active)) * var(--step)); position: absolute; left: 0; top: 50%; min-height: 44px; margin-top: -22px; display: flex; align-items: center; white-space: nowrap; font-size: clamp(15px, calc(var(--r) * .056), 26px); font-weight: 500; letter-spacing: -.025em; color: rgb(19 19 19 / .62); transform: translate(calc(cos(var(--a)) * var(--r) * .93 - 100%), calc(sin(var(--a)) * var(--r) * .93)); transition: color .3s; }
+  .dial-item[data-active], .dial-item:hover { color: var(--color-ink); }
+  .dial-item[data-active] { font-weight: 600; }
 
   @media (min-width: 768px) {
-    /* The blocks end in the gap between two menu links, so the white block sits neatly behind the first link. */
-    .hero { container-type: inline-size; --left: max(var(--gutter) - 12px, calc((100cqw - 1280px) / 2)); --split: 43%; display: grid; grid-template-columns: var(--split) 1fr; grid-template-rows: auto 1fr; min-height: clamp(760px, calc(100svh - 20px), min(1040px, 50vw + 400px)); padding-top: 0; }
-    .hero-copy { grid-area: 1 / 2; padding: clamp(168px, 21.5svh, 226px) var(--left) 0 clamp(28px, 5vw, 72px); }
-    .hero-title { font-size: clamp(44px, 6.2vw, 92px); }
+    .hero { container-type: inline-size; --left: max(var(--gutter) - 12px, calc((100cqw - 1280px) / 2)); --copy: 45%; display: grid; grid-template-columns: var(--copy) 1fr; grid-template-rows: auto 1fr; min-height: clamp(760px, calc(100svh - 20px), min(1040px, 50vw + 400px)); padding-top: 0; }
+    .hero-copy { grid-area: 1 / 2; padding: clamp(160px, 20.5svh, 240px) var(--left) 0 0; }
+    .hero-title { font-size: clamp(44px, 6.2vw, 92px); margin-left: -.045em; }
     .hero-cta { margin-top: clamp(32px, 5.2svh, 56px); }
-    .hero-rows { grid-area: 2 / 2; align-self: end; margin: 32px var(--left) clamp(20px, 4svh, 44px) clamp(28px, 5vw, 72px); }
+    .hero-rows { grid-area: 2 / 2; align-self: end; margin: 32px var(--left) clamp(20px, 4svh, 44px) 0; }
     .hero-rows a { grid-template-columns: 44px 44px minmax(0, 1fr); gap: 0 20px; padding: clamp(16px, 2.3svh, 24px) 0; }
-    .blocks { --r: clamp(44px, 4.4vw, 64px); --g: 12px; grid-area: 1 / 1 / 3 / 2; margin: 0 0 0 var(--left); height: auto; }
-    .blocks-a { padding-top: clamp(150px, 20.5svh, 206px); }
-    .blocks-b { padding-top: 0; }
-    .b-photo { height: auto; flex: 1.5 1 0; }
-    .b-top { display: block; height: calc(clamp(150px, 20.5svh, 206px) - var(--g)); }
-    .b-note { padding-bottom: clamp(26px, 4.6svh, 50px); }
-    .b-dark { padding: 22px 24px; min-height: 124px; }
+    /* The whole dial sits between the menu row and the bottom edge, so it never meets the logo. */
+    .dial { --r: 28cqw; position: absolute; left: 0; top: calc(50% + 36px); height: 0; margin: 0; }
+    .dial-body, .dial-item { top: 0; }
   }
-  @media (min-width: 1024px) { .hero { --split: calc(50% - 151px); } .b-brand { height: calc(170px + 50cqw); padding-top: 48px; } .b-brand img { height: 30px; } }
+  @media (min-width: 1024px) {
+    /* Headline, button and rows start on the same line as the "Custom Solutions" menu link. */
+    .hero { --copy: calc(50% - 135px); }
+    .dial { --r: min(30cqw - 79px, max(318px, 50svh - 72px)); }
+  }
+  /* On computers the hero and the menu hold still while the first stretch of scrolling turns the dial. */
+  @media (min-width: 1024px) and (min-aspect-ratio: 1 / 1) and (prefers-reduced-motion: no-preference) {
+    :root { --hold: 80svh; --hold-top: min(0px, 100svh - 780px); }
+    .hero-pin > section { position: sticky; top: var(--hold-top); }
+    .hero-pin::after { content: ""; display: block; height: var(--hold); }
+    .hero { min-height: max(760px, calc(100svh - 20px)); }
+    body:has(.hero-pin) .nav { height: calc(var(--nav) + var(--hold)); pointer-events: none; }
+    body:has(.hero-pin) .nav-in { position: sticky; top: var(--hold-top); pointer-events: auto; }
+  }
 
   /* ---- orbit ---- */
   .orbit { position: absolute; left: 50%; top: 50%; border: 1px solid var(--color-line); border-radius: 50%; translate: -50% -50%; animation: spin var(--dur, 50s) linear var(--at, 0s) infinite; }
@@ -391,9 +384,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes hero-bg { from { transform: scale(1.08); } }
 @keyframes nav-in { from { transform: scale(0); opacity: 0; } }
 @keyframes nav-in-again { from { transform: scale(0); opacity: 0; } }
-@keyframes block-in { from { transform: translateY(60px); opacity: 0; } }
-@keyframes block-up { from { transform: translateY(60px); } }
-@keyframes hang-in { from { transform: translateY(-100%); } }
+@keyframes dial-in { from { transform: rotate(-80deg) scale(.7); opacity: 0; } }
 @keyframes unfold { from { clip-path: inset(0 0 100% 0 round 24px); } to { clip-path: inset(0 0 0 0 round 24px); } }
 @keyframes drop { from { transform: translateY(calc(-100% - 8px)); } }
 @keyframes lift { to { transform: translateY(calc(-100% - 8px)); } }
@@ -418,10 +409,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .a-bg { animation: hero-bg 1.5s cubic-bezier(.45, 0, .55, 1) both; }
   .a-words .w > span { animation: word-up .75s cubic-bezier(.33, 1, .68, 1) calc(var(--w) * .07s + .1s) both; }
-  .core-ball { animation: spin 90s linear infinite; }
-  .core-ring { animation: spin 120s linear infinite; }
-  .core-ring-b { animation-duration: 36s; animation-direction: reverse; }
-  .core-ring-c { animation-duration: 18s; }
+  .dial-body { animation: dial-in 1.4s var(--ease-soft) .1s backwards; }
+  .dial-item { animation: fade-in .8s ease .6s backwards; }
   .a-pop { animation: pop .75s cubic-bezier(.33, 1, .68, 1) var(--d, .3s) both; }
   .a-rise { animation: rise .75s cubic-bezier(.61, 1, .88, 1) var(--d, .3s) both; }
   .a-ring { animation: ring-in 1.25s cubic-bezier(.61, 1, .88, 1) var(--d, .2s) both; }
@@ -432,9 +421,6 @@ html.lenis, html.lenis body { height: auto; }
   .nav-panel[data-state="open"] { animation: unfold .4s cubic-bezier(.25, .46, .45, .94); }
   .menu-drop[data-state="open"] { animation: drop .4s ease-out; }
   .menu-drop[data-state="closed"] { animation: lift .4s cubic-bezier(.6, -.28, .735, .045) forwards; }
-  .bk:not(.b-top) { animation: block-in 1s var(--ease-soft) var(--d, .1s) backwards; }
-  .b-photo:not(.b-top) { animation-name: block-up; }
-  .b-top { animation: hang-in .9s var(--ease-soft) backwards; }
   .a-float { animation: float-y 6s ease-in-out var(--d, 0s) infinite; }
 }
 

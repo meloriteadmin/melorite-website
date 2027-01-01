@@ -82,7 +82,7 @@ export function ProductPageView({ content }: { content: ProductPageContent }) {
             {detail.chapters.map((chapter, i) => (
               <div key={chapter.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                 <Reveal kind={i % 2 ? "right" : "left"} className={i % 2 ? "lg:order-2" : ""}>
-                  {i === 0 ? <Workspace slug={slug} scene={scene} className="!rounded-[24px]" /> : <Backdrop scene={i === 1 ? "sand" : "peach"} className="grid min-h-[380px] place-items-center rounded-[24px] lg:min-h-[440px]"><TiltedPair back={minis[i === 1 ? 2 : 0]} front={minis[i === 1 ? 1 : 2]} width={214} /></Backdrop>}
+                  {i === 0 ? <Workspace slug={slug} scene={scene} className="!rounded-[24px]" /> : <Backdrop scene={i === 1 ? "silver" : "tide"} className="grid min-h-[380px] place-items-center rounded-[24px] lg:min-h-[440px]"><TiltedPair back={minis[i === 1 ? 2 : 0]} front={minis[i === 1 ? 1 : 2]} width={214} /></Backdrop>}
                 </Reveal>
                 <Reveal><p className="tag">{chapter.eyebrow}</p><h3 className="t-title mt-5">{chapter.title}</h3><p className="t-body mt-4 max-w-[54ch]">{chapter.body}</p><ul className="mt-7 grid gap-3">{chapter.points.map((point) => <CheckItem key={point}>{point}</CheckItem>)}</ul></Reveal>
               </div>

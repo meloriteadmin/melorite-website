@@ -41,9 +41,9 @@ export function StoryTrack({ items }: { items: Story[] }) {
           {items.map((item, i) => (
             <li key={item.slug} data-reveal="right" style={{ "--d": `${Math.min(i, 3) * 0.1}s` } as React.CSSProperties}>
               <Link href={item.href} className="zoom block rounded-[24px]">
-                <Backdrop scene={item.scene} className="flex h-[480px] flex-col rounded-[24px] p-5">
+                <Backdrop scene={item.scene} className="[--l1:20%] [--l2:42%] max-[360px]:[--l2:56%] flex h-[480px] flex-col rounded-[24px] p-5">
                   <span className="flex items-center gap-2 text-[17px] font-medium tracking-[-.04em]"><ProductSymbol slug={item.product} className="size-8" />{item.name}</span>
-                  <span className="mt-auto block"><span className="block text-[22px] leading-[1.32] tracking-[-.04em]">{item.title}</span><span className="mt-3 line-clamp-3 text-[15px] leading-[1.45] text-ink/75">{item.description}</span><span className="mt-6 block text-right text-[14px] text-ink/75">Illustrative example</span></span>
+                  <span className="mt-auto block"><span className="block text-[22px] leading-[1.32] tracking-[-.04em]">{item.title}</span><span className="mt-3 line-clamp-3 text-[15px] leading-[1.45] text-ink/85">{item.description}</span><span className="mt-6 block text-right text-[14px] text-ink/85">Illustrative example</span></span>
                 </Backdrop>
               </Link>
             </li>

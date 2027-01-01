@@ -135,13 +135,17 @@ html.lenis, html.lenis body { height: auto; }
   @media (min-width: 768px) { .tray { padding: 12px; gap: 12px; } .panel { border-radius: 16px; } }
   .backdrop { position: relative; overflow: hidden; isolation: isolate; }
   .backdrop-fill { position: absolute; inset: 0; z-index: -2; }
-  /* Soft matte gradients around the logo blue. The fine grain keeps them matte and free of banding. */
-  .g-blue, .g-sage, .g-peach, .g-lilac, .g-sand { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .14 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .g-blue { background: var(--grain), radial-gradient(90% 90% at 8% 0%, #bdd0f8, transparent 70%), radial-gradient(80% 90% at 96% 12%, #d3cdf5, transparent 68%), radial-gradient(100% 70% at 50% 108%, #f8e6de, transparent 72%), #dfe7fa; }
-  .g-sage { background: var(--grain), radial-gradient(90% 100% at 0% 0%, #bcd3f6, transparent 70%), radial-gradient(90% 100% at 100% 100%, #cfe9df, transparent 70%), #dde8f4; }
-  .g-peach { background: var(--grain), radial-gradient(95% 110% at 0% 0%, #c2d2f8, transparent 70%), radial-gradient(85% 100% at 100% 100%, #f8d9c9, transparent 70%), #eae4f0; }
-  .g-lilac { background: var(--grain), radial-gradient(90% 100% at 100% 0%, #c9c1f3, transparent 70%), radial-gradient(90% 100% at 0% 100%, #c6d6f9, transparent 70%), #e5dff3; }
-  .g-sand { background: var(--grain), radial-gradient(90% 100% at 100% 0%, #f9e0c8, transparent 70%), radial-gradient(95% 110% at 0% 100%, #c8d5f8, transparent 70%), #ece6ec; }
+  /* Matte blends of silver, blue and mint. The fine grain keeps them matte and free of banding. */
+  .g-horizon, .g-mint, .g-tide, .g-azure, .g-silver { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .14 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .g-horizon { background: var(--grain), radial-gradient(46% 62% at 86% 56%, rgb(66 150 208 / .95), rgb(92 160 214 / .6) 45%, transparent 100%), radial-gradient(60% 50% at 100% 104%, #4ad6c6, transparent 100%), radial-gradient(40% 50% at 104% 6%, rgb(110 176 216 / .8), transparent 100%), linear-gradient(168deg, #e6e6e6 8%, #dfe5e4 34%, #a9e0d6 68%, #7fdfcd 100%); }
+  .g-mint { background: var(--grain), radial-gradient(62% 60% at 96% 30%, rgb(84 158 212 / .85), transparent 100%), radial-gradient(80% 60% at 60% 106%, #55d8c6, transparent 100%), linear-gradient(168deg, #e6e6e6 8%, #dfe5e4 34%, #a9e0d6 68%, #7fdfcd 100%); }
+  .g-tide { background: var(--grain), radial-gradient(50% 74% at 82% 46%, rgb(74 152 210 / .9), transparent 100%), radial-gradient(70% 60% at 100% 108%, #4ad6c6, transparent 100%), linear-gradient(160deg, #e6e6e6 20%, #d3e4e2 55%, #93e0d1 100%); }
+  .g-azure { background: var(--grain), radial-gradient(74% 70% at 100% 62%, rgb(66 146 208 / .9), rgb(110 168 218 / .5) 52%, transparent 100%), radial-gradient(60% 40% at 30% 108%, #74dccb, transparent 100%), linear-gradient(170deg, #e7e7e7 12%, #d5e0e6 55%, #a5dcd8 100%); }
+  .g-silver { background: var(--grain), radial-gradient(56% 56% at 104% 84%, rgb(78 158 212 / .85), transparent 100%), radial-gradient(80% 50% at 20% 110%, #66dbc9, transparent 100%), linear-gradient(172deg, #e8e8e8 24%, #dbe4e3 58%, #a6e1d6 100%); }
+  /* Hairline grid: two horizontals joined by a vertical. --l1 is from the top, --l2 from the bottom; set them so lines clear any text. */
+  .backdrop { --l1: 55.5%; --l2: 12%; --lx: 50%; }
+  .backdrop::before { content: ""; position: absolute; inset: var(--l1) 0 var(--l2); z-index: -1; pointer-events: none; border-block: 1px solid rgb(255 255 255 / .75); background: linear-gradient(rgb(255 255 255 / .75) 0 0) var(--lx) 0 / 1px 100% no-repeat; }
+  .backdrop .second { opacity: .64; }
   .tile { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-brand); color: #fff; flex: none; }
   .tile > svg { width: 18px; height: 18px; }
   .tile-ink { background: var(--color-ink); }

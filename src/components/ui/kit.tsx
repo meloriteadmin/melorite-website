@@ -63,7 +63,7 @@ export function Marquee({ children, className, seconds = 30, reverse }: { childr
 }
 
 /** Soft matte gradients, defined as `.g-*` in globals.css. */
-export type SceneName = "blue" | "sage" | "peach" | "lilac" | "sand";
+export type SceneName = "horizon" | "mint" | "tide" | "azure" | "silver";
 
 /** Soft gradient panel behind content. `animate` lets it settle into place on page load. */
 export function Backdrop({ scene, className, children, animate }: { scene: SceneName; className?: string; children?: React.ReactNode; animate?: boolean }) {
@@ -75,4 +75,4 @@ export function Backdrop({ scene, className, children, animate }: { scene: Scene
   );
 }
 
-export const productScene: Record<string, SceneName> = { crm: "sage", clinic: "sand", "ai-calling": "blue", orbit: "lilac", agency: "lilac", "real-estate": "peach", commerce: "sand" };
+export const productScene: Record<string, SceneName> = { crm: "mint", clinic: "silver", "ai-calling": "horizon", orbit: "azure", agency: "azure", "real-estate": "tide", commerce: "silver" };

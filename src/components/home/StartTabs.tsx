@@ -6,9 +6,9 @@ import { TiltedPair, type MiniName } from "@/components/visuals/MiniCards";
 import { Btn, Backdrop, type SceneName } from "@/components/ui/kit";
 
 const steps: { tab: string; Icon: typeof Rocket; title: string; body: string; href: string; cta: string; scene: SceneName; cards: [MiniName, MiniName] }[] = [
-  { tab: "Demo", Icon: CalendarCheck, title: "See it with your own work", body: "Show us how a normal day runs. We walk through the product that fits, using your workflow instead of a generic tour.", href: "/book-demo", cta: "Book a demo", scene: "sage", cards: ["pipeline", "followUp"] },
-  { tab: "Setup", Icon: Settings2, title: "Shaped around your team", body: "We agree the scope, prepare your data and set up roles, screens and reminders around the people who will use them.", href: "/platform", cta: "See the platform", scene: "sand", cards: ["tags", "prescription"] },
-  { tab: "Go live", Icon: Rocket, title: "Start with support beside you", body: "Your team begins with familiar screens and clear next steps. We help with onboarding and stay available after launch.", href: "/contact", cta: "Talk to our team", scene: "lilac", cards: ["statement", "report"] },
+  { tab: "Demo", Icon: CalendarCheck, title: "See it with your own work", body: "Show us how a normal day runs. We walk through the product that fits, using your workflow instead of a generic tour.", href: "/book-demo", cta: "Book a demo", scene: "mint", cards: ["pipeline", "followUp"] },
+  { tab: "Setup", Icon: Settings2, title: "Shaped around your team", body: "We agree the scope, prepare your data and set up roles, screens and reminders around the people who will use them.", href: "/platform", cta: "See the platform", scene: "silver", cards: ["tags", "prescription"] },
+  { tab: "Go live", Icon: Rocket, title: "Start with support beside you", body: "Your team begins with familiar screens and clear next steps. We help with onboarding and stay available after launch.", href: "/contact", cta: "Talk to our team", scene: "azure", cards: ["statement", "report"] },
 ];
 
 /** Three pill tabs above one large panel. The panel cross-fades when the tab changes. */

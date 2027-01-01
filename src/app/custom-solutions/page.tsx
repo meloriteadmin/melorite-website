@@ -49,7 +49,7 @@ export default function CustomSolutionsPage() {
     <div data-custom-solution-design>
       <PageTransition>
         <PlainHero crumbs={[{ name: "Custom Solutions" }]} tag="Custom business software" size="t-display" lines={["Software built around", { text: "exactly how you work", soft: true }]} body="Extend a Melorite product or build an internal system around your workflow, users and decisions. Agree the scope before development begins." primary={{ label: "Discuss your project", href: project }} secondary={{ label: "See how it works", href: "#how-it-works" }}>
-          <Backdrop scene="sage" className="rounded-[24px] p-3 md:p-10 lg:p-16"><div className="mx-auto max-w-[1000px]"><WorkflowGraph /></div></Backdrop>
+          <Backdrop scene="mint" className="rounded-[24px] p-3 md:p-10 lg:p-16"><div className="mx-auto max-w-[1000px]"><WorkflowGraph /></div></Backdrop>
         </PlainHero>
 
         <section className="section"><div className="wrap"><Intro tag="When it makes sense" lines={["When the workflow matters", "more than the template"]} /><CardTray items={customCases.map(([title, body], i) => ({ title, body, icon: caseIcons[i] }))} /></div></section>

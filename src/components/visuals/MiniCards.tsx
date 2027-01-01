@@ -64,7 +64,7 @@ export function StatementCard() {
   return <div className={cn(base, "justify-center bg-ink text-white")}><p className="text-[19px] leading-[1.25] tracking-[-.04em]">People <span className="opacity-55">know the context.</span> Work <span className="opacity-55">has a clear owner.</span> The next step <span className="opacity-55">stays in view.</span></p></div>;
 }
 
-export function SceneCard({ scene = "sage", labels = ["Leads", "Calls"] }: { scene?: SceneName; labels?: [string, string] }) {
+export function SceneCard({ scene = "mint", labels = ["Leads", "Calls"] }: { scene?: SceneName; labels?: [string, string] }) {
   return (
     <div className={cn(base, `g-${scene}`)}>
       <span className="relative ml-2 mt-6 flex w-fit items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-2.5 text-[11px] shadow-lg"><i className="grid size-5 place-items-center rounded-full bg-brand text-white"><UserRound className="size-3" /></i>{labels[0]}<Chip>Live</Chip></span>
@@ -95,7 +95,7 @@ export function TagsCard() {
 export function ApprovalCard() {
   return (
     <div className={cn(base, "bg-white")}>
-      <div className="g-lilac -m-2 mb-0 h-[92px] rounded-xl" />
+      <div className="g-azure -m-2 mb-0 h-[92px] rounded-xl" />
       <p className="mt-5 text-[12px]">Reel 04, second draft</p><p className="text-[10px] text-mute">Shared with the client</p>
       <div className="mt-auto flex gap-1.5"><span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-brand py-2 text-[10px] leading-none text-white"><Check className="size-3" />Approve</span><span className="flex-1 rounded-full bg-tray py-2 text-center text-[10px] leading-none">Revise</span></div>
     </div>

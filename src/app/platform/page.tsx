@@ -33,7 +33,7 @@ const layers = [
 export default function PlatformPage() {
   return (
     <PageTransition>
-      <FloatHero crumbs={[{ name: "Platform" }]} tag="The Melorite platform" lines={["The platform behind", { text: "every Melorite product", soft: true }]} body="A common foundation for your people, business records, workflows, automation, AI and reporting." primary={{ label: "Book a demo", href: "/book-demo" }} secondary={{ label: "Explore the platform", href: "#capabilities" }} scene="sand">
+      <FloatHero crumbs={[{ name: "Platform" }]} tag="The Melorite platform" lines={["The platform behind", { text: "every Melorite product", soft: true }]} body="A common foundation for your people, business records, workflows, automation, AI and reporting." primary={{ label: "Book a demo", href: "/book-demo" }} secondary={{ label: "Explore the platform", href: "#capabilities" }} scene="silver">
         <div className="flex items-start justify-center"><Mini name="record" width={250} className="a-float -rotate-6 shadow-2xl" /><Mini name="report" width={250} className="a-float -ml-16 mt-24 rotate-6 shadow-2xl" style={{ "--d": "-3s" } as CSSProperties} /></div>
       </FloatHero>
       <section id="capabilities" className="section">

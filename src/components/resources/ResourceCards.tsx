@@ -12,7 +12,7 @@ export const readingTime = (item: Resource) => `${Math.max(2, Math.ceil(item.sec
 export function Cover({ item, className, width = 190, children }: { item: Resource; className?: string; width?: number; children?: React.ReactNode }) {
   const pick = item.kind === "blog" ? 0 : item.kind === "guides" ? 1 : 2;
   return (
-    <Backdrop scene={productScene[item.product] ?? "sage"} className={className}>
+    <Backdrop scene={productScene[item.product] ?? "mint"} className={className}>
       <div className={cn("absolute left-1/2 -translate-x-1/2", children ? "top-[12%]" : "top-1/2 -translate-y-1/2", ["rotate-3", "-rotate-3", "rotate-2"][pick])}><Mini name={(productMinis[item.product] ?? productMinis.crm)[pick]} width={width} className="shadow-2xl" /></div>
       {children}
     </Backdrop>
@@ -26,8 +26,8 @@ export function ArticleCards({ items, as: H = "h3" }: { items: Resource[]; as?: 
       {items.map((item, i) => (
         <Reveal key={item.slug} kind="card" delay={(i % 3) * 0.1} className="flex">
           <Link href={resourceHref(item)} className="zoom block w-full rounded-[24px]">
-            <Cover item={item} width={180} className="flex aspect-square w-full flex-col justify-end rounded-[24px] p-5">
-              <p className="relative text-[14px] text-ink/75">{resourceType(item)} · {readingTime(item)}</p>
+            <Cover item={item} width={180} className="[--l1:38%] [--l2:30%] max-[360px]:[--l1:30%] max-[360px]:[--l2:54%] flex aspect-square w-full flex-col justify-end rounded-[24px] p-5">
+              <p className="relative text-[14px] text-ink/85">{resourceType(item)} · {readingTime(item)}</p>
               <H className="relative mt-2 text-[22px] leading-[1.27] tracking-[-.04em]">{item.title}</H>
             </Cover>
           </Link>

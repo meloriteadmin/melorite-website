@@ -287,10 +287,9 @@ html.lenis, html.lenis body { height: auto; }
   .tile-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 0 10px 8px; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -.02em; }
   .tile-head b { font-size: clamp(44px, 4.4vw, 68px); line-height: .82; font-weight: 700; letter-spacing: -.05em; opacity: .26; transition: opacity .5s; }
   .tiles > li[data-active] .tile-head b { opacity: 1; }
-  .tile-art { overflow: hidden; }
+  .tile-art { position: relative; overflow: hidden; }
   .tile-art > svg { display: block; transition: scale .9s var(--ease-soft); }
   .tiles > li[data-active] .tile-art > svg { scale: 1.08; }
-  .art-hum { transform-box: fill-box; transform-origin: center; }
   .art-wave { transform-box: fill-box; transform-origin: center; }
   @media (min-width: 768px) {
     .hero-title { font-size: clamp(44px, 5.9vw, 98px); }
@@ -357,7 +356,6 @@ html.lenis, html.lenis body { height: auto; }
    ------------------------------------------------------------------ */
 @keyframes marquee { to { transform: translateX(calc(-100% - var(--gap))); } }
 @keyframes spin { to { rotate: 360deg; } }
-@keyframes art-hum { 50% { transform: scaleY(.72); } }
 @keyframes art-wave { 50% { transform: scaleY(.55); } }
 @keyframes tile-in { from { transform: translateY(70px); opacity: 0; } }
 @keyframes dial-in { from { transform: rotate(-80deg) scale(.7); opacity: 0; } }
@@ -401,7 +399,6 @@ html.lenis, html.lenis body { height: auto; }
   .tiles > li { animation: tile-in 1s var(--ease-soft) calc(var(--i) * .11s + .25s) backwards; }
   .dial-body { animation: dial-in 1.3s var(--ease-soft) .15s backwards; }
   .dial-item { animation: fade-in .8s ease .8s backwards; }
-  .art-hum { animation: art-hum 6s ease-in-out infinite; }
   .art-wave { animation: art-wave 1.5s ease-in-out infinite; }
   .a-float { animation: float-y 6s ease-in-out var(--d, 0s) infinite; }
 }

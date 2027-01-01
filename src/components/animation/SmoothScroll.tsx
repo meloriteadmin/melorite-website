@@ -21,7 +21,7 @@ function useReveals() {
       }),
       { rootMargin: "0px 0px -10% 0px" },
     );
-    const loops = ".marquee, .stage, .orbit, [data-loop]";
+    const loops = ".marquee, .orbit, [data-loop]";
     const idle = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.toggleAttribute("data-idle", !entry.isIntersecting)), { rootMargin: "120px" });
     const scan = (root: ParentNode) => {
       root.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => io.observe(el));

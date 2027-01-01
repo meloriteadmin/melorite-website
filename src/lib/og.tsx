@@ -11,8 +11,6 @@ export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title:
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, backgroundImage: "radial-gradient(circle at 88% 50%, rgba(66,150,208,0.95) 0%, rgba(92,160,214,0.5) 24%, rgba(92,160,214,0) 48%), linear-gradient(168deg, #e6e6e6 8%, #dfe5e4 36%, #a9e0d6 70%, #6fdcc9 100%)", color: "#131313", fontFamily: "sans-serif", position: "relative" }}>
-        <div style={{ position: "absolute", left: 0, top: 188, width: 1200, height: 406, borderTop: "2px solid rgba(255,255,255,0.75)", borderBottom: "2px solid rgba(255,255,255,0.75)" }} />
-        <div style={{ position: "absolute", left: 1082, top: 188, width: 2, height: 406, background: "rgba(255,255,255,0.75)" }} />
         <div style={{ display: "flex", alignSelf: "flex-start" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} width={272} height={52} alt="Melorite" />

@@ -50,7 +50,7 @@ export function About() {
             <p className="mt-auto max-w-[28ch]">Answers calls when the office is closed and passes the details to your team.</p>
           </Reveal>
           <Reveal kind="slide" className="h-[238px]">
-            <Link href="/platform" className="zoom block h-full rounded-[24px]"><Backdrop scene="azure" className="[--l1:16%] [--l2:62%] flex h-full flex-col justify-end rounded-[24px] p-5"><p className={stat}><CountUp to={1} /></p><p>Shared platform underneath every Melorite product.</p></Backdrop></Link>
+            <Link href="/platform" className="zoom block h-full rounded-[24px]"><Backdrop scene="azure" className="flex h-full flex-col justify-end rounded-[24px] p-5"><p className={stat}><CountUp to={1} /></p><p>Shared platform underneath every Melorite product.</p></Backdrop></Link>
           </Reveal>
           <Reveal kind="slide" className={`${card} bg-[#ececec]`}>
             <p>From first demo to going live</p><p className={stat}><CountUp to={3} /> steps</p>
@@ -75,7 +75,7 @@ export function ClosingCards() {
           <Btn href={site.demoHref} tone="accent" arrow className="mt-8 [&_.arr]:!bg-white [&_.arr]:!text-ink">Book a demo</Btn>
         </Reveal>
         <Reveal kind="grow" className="rounded-[24px]">
-          <Backdrop scene="tide" className={`${card} [--l1:84%] [--l2:-1px]`}><p className="tag">Get started</p><h2 className="t-h2 max-w-[13ch]">See Melorite working with your own process</h2></Backdrop>
+          <Backdrop scene="tide" className={card}><p className="tag">Get started</p><h2 className="t-h2 max-w-[13ch]">See Melorite working with your own process</h2></Backdrop>
         </Reveal>
       </div>
     </section>

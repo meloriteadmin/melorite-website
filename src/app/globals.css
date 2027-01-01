@@ -142,9 +142,6 @@ html.lenis, html.lenis body { height: auto; }
   .g-tide { background: var(--grain), radial-gradient(50% 74% at 82% 46%, rgb(74 152 210 / .9), transparent 100%), radial-gradient(70% 60% at 100% 108%, #4ad6c6, transparent 100%), linear-gradient(160deg, #e6e6e6 20%, #d3e4e2 55%, #93e0d1 100%); }
   .g-azure { background: var(--grain), radial-gradient(74% 70% at 100% 62%, rgb(66 146 208 / .9), rgb(110 168 218 / .5) 52%, transparent 100%), radial-gradient(60% 40% at 30% 108%, #74dccb, transparent 100%), linear-gradient(170deg, #e7e7e7 12%, #d5e0e6 55%, #a5dcd8 100%); }
   .g-silver { background: var(--grain), radial-gradient(56% 56% at 104% 84%, rgb(78 158 212 / .85), transparent 100%), radial-gradient(80% 50% at 20% 110%, #66dbc9, transparent 100%), linear-gradient(172deg, #e8e8e8 24%, #dbe4e3 58%, #a6e1d6 100%); }
-  /* Hairline grid: two horizontals joined by a vertical. --l1 is from the top, --l2 from the bottom; set them so lines clear any text. */
-  .backdrop { --l1: 55.5%; --l2: 12%; --lx: 50%; }
-  .backdrop::before { content: ""; position: absolute; inset: var(--l1) 0 var(--l2); z-index: -1; pointer-events: none; border-block: 1px solid rgb(255 255 255 / .75); background: linear-gradient(rgb(255 255 255 / .75) 0 0) var(--lx) 0 / 1px 100% no-repeat; }
   .backdrop .second { opacity: .64; }
   .tile { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-brand); color: #fff; flex: none; }
   .tile > svg { width: 18px; height: 18px; }

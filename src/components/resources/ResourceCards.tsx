@@ -26,7 +26,7 @@ export function ArticleCards({ items, as: H = "h3" }: { items: Resource[]; as?: 
       {items.map((item, i) => (
         <Reveal key={item.slug} kind="card" delay={(i % 3) * 0.1} className="flex">
           <Link href={resourceHref(item)} className="zoom block w-full rounded-[24px]">
-            <Cover item={item} width={180} className="[--l1:38%] [--l2:30%] max-[360px]:[--l1:30%] max-[360px]:[--l2:54%] flex aspect-square w-full flex-col justify-end rounded-[24px] p-5">
+            <Cover item={item} width={180} className="flex aspect-square w-full flex-col justify-end rounded-[24px] p-5">
               <p className="relative text-[14px] text-ink/85">{resourceType(item)} · {readingTime(item)}</p>
               <H className="relative mt-2 text-[22px] leading-[1.27] tracking-[-.04em]">{item.title}</H>
             </Cover>

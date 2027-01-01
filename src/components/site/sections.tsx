@@ -26,7 +26,7 @@ function Actions({ primary, secondary, photo, center, onGrey }: { primary?: Acti
 export function StripHero({ crumbs, schema, tag, lines, body, primary, secondary, scene, cards }: HeroBase & { scene: SceneName; cards: MiniName[] }) {
   return (
     <section className="p-3 pt-0">
-      <Backdrop scene={scene} animate className="[--l1:calc(100%-272px)] [--l2:18px] flex min-h-[720px] flex-col rounded-[24px] lg:min-h-[812px]">
+      <Backdrop scene={scene} animate className="flex min-h-[720px] flex-col rounded-[24px] lg:min-h-[812px]">
         <Breadcrumbs items={crumbs} schema={schema} className="wrap pt-5" />
         <div className="wrap flex flex-1 flex-col items-center justify-center py-12 text-center">
           <p className="tag a-rise">{tag}</p>
@@ -85,7 +85,7 @@ export function PairHero({ crumbs, schema, tag, lines, body, primary, secondary,
 export function FloatHero({ crumbs, schema, tag, lines, body, primary, secondary, scene, children }: HeroBase & { scene: SceneName; children: ReactNode }) {
   return (
     <section className="p-3 pt-0">
-      <Backdrop scene={scene} animate className="[--l1:11%] [--l2:14%] [--lx:-10px] lg:[--l1:16%] lg:[--lx:53%] flex min-h-[720px] flex-col rounded-[24px] lg:min-h-[812px]">
+      <Backdrop scene={scene} animate className="flex min-h-[720px] flex-col rounded-[24px] lg:min-h-[812px]">
         <Breadcrumbs items={crumbs} schema={schema} className="wrap pt-5" />
         <div className="wrap grid flex-1 items-center gap-10 py-14 lg:grid-cols-[1.15fr_1fr]">
           <div><p className="tag a-rise">{tag}</p><h1 className="t-display mt-5"><Words play="load" lines={lines} /></h1>{body && <p className="a-rise mt-5 max-w-[48ch] text-ink/85" style={at(".4s")}>{body}</p>}<Actions primary={primary} secondary={secondary} photo /></div>

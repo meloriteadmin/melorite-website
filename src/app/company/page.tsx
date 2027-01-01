@@ -29,7 +29,7 @@ const steps = [
 export default function CompanyPage() {
   return (
     <PageTransition>
-      <PairHero crumbs={[{ name: "About Melorite" }]} tag="About Melorite" lines={["Software that understands", "the business"]} body="Every business has its own rhythm. We build software around that work, so growing teams can spend more time doing what they do best." primary={{ label: "Meet the products", href: "/products" }} scene="tide">
+      <PairHero crumbs={[{ name: "About Melorite" }]} tag="About Melorite" lines={["Software that understands", "the business"]} body="Every business has its own rhythm. We build software around that work, so growing teams can spend more time doing what they do best." primary={{ label: "Meet the products", href: "/products" }} scene="mesh">
         <TiltedPair back="statement" front="followUp" width={260} />
       </PairHero>
       <section className="section">
@@ -37,7 +37,7 @@ export default function CompanyPage() {
       </section>
       <section className="section !pt-0"><div className="wrap"><CardTray items={beliefs} columns={3} /></div></section>
       <SplitSection tag="How we work" lines={["The work starts", "with listening"]} body="We learn where information gets lost, which decisions slow the day down and what a better process would look like. Then we shape the setup around the people who will use it." actions={<Btn href="/contact" arrow>Start a conversation</Btn>}>
-        <Backdrop scene="tide" className="grid min-h-[440px] place-items-center rounded-[24px]"><TiltedPair back="tags" front="record" /></Backdrop>
+        <Backdrop scene="lagoon" className="grid min-h-[440px] place-items-center rounded-[24px]"><TiltedPair back="tags" front="record" /></Backdrop>
       </SplitSection>
       <section className="section"><div className="wrap"><Intro tag="What we care about" lines={["Focused on the business,", "careful about the details"]} body="Different industries need different working views. The standard behind them stays consistent: be useful, stay understandable and keep the next step clear." /><CardTray items={details} columns={3} /></div></section>
       <section className="section"><div className="wrap"><Intro tag="Working together" lines={["From the first question", "to a working process"]} body="Thoughtful setup and support make the software useful beyond the demo. We stay close to the work as your team starts and settles in." /><CardTray items={steps} columns={4} /></div></section>

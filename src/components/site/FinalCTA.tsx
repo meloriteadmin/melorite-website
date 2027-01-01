@@ -6,7 +6,7 @@ import { Btn, Backdrop } from "@/components/ui/kit";
 export function FinalCTA({ title = "See it for yourself.", text, href = site.demoHref, label = "Book a demo" }: { title?: string; text?: string; href?: string; label?: string }) {
   return (
     <section className="px-3 pb-3 pt-[var(--section)]">
-      <Backdrop scene="tide" className="flex min-h-[512px] items-center rounded-[24px]">
+      <Backdrop scene="mesh-flip" className="flex min-h-[512px] items-center rounded-[24px]">
         <div className="wrap py-14">
           <div className="max-w-[620px]">
             <Reveal><p className="tag">Next step</p></Reveal>

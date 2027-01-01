@@ -62,8 +62,10 @@ export function Marquee({ children, className, seconds = 30, reverse }: { childr
   );
 }
 
-/** Soft matte gradients, defined as `.g-*` in globals.css. */
-export type SceneName = "horizon" | "mint" | "tide" | "azure" | "silver";
+/** Soft mesh gradients, defined as `.g-*` in globals.css. Neighbouring cards take different ones from this list. */
+export const cardScenes = ["ocean", "sunset", "orchid", "lagoon", "apricot", "iris", "berry", "meadow", "glacier", "blossom"] as const;
+type CardScene = (typeof cardScenes)[number];
+export type SceneName = "mesh" | "mesh-flip" | CardScene;
 
 /** Soft gradient panel behind content. `animate` lets it settle into place on page load. */
 export function Backdrop({ scene, className, children, animate }: { scene: SceneName; className?: string; children?: React.ReactNode; animate?: boolean }) {
@@ -75,4 +77,4 @@ export function Backdrop({ scene, className, children, animate }: { scene: Scene
   );
 }
 
-export const productScene: Record<string, SceneName> = { crm: "mint", clinic: "silver", "ai-calling": "horizon", orbit: "azure", agency: "azure", "real-estate": "tide", commerce: "silver" };
+export const productScene: Record<string, SceneName> = { crm: "ocean", clinic: "lagoon", "ai-calling": "orchid", orbit: "sunset", agency: "blossom", "real-estate": "apricot", commerce: "meadow" };

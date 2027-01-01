@@ -13,7 +13,7 @@ const ring: MiniName[] = ["scene", "report", "followUp", "appointments", "call",
 export function Hero() {
   return (
     <section className="p-3 pt-2">
-      <Backdrop scene="horizon" animate className="flex min-h-[calc(100svh-20px)] flex-col rounded-[24px] text-center md:min-h-[max(760px,calc(100svh-20px))]">
+      <Backdrop scene="mesh" animate className="flex min-h-[calc(100svh-20px)] flex-col rounded-[24px] text-center md:min-h-[max(760px,calc(100svh-20px))]">
         <div className="flex flex-1 flex-col items-center justify-center px-5 pb-6 pt-[116px]">
           <h1 className="t-display"><Words play="load" lines={["Software that fits", { text: "your business", soft: true }]} /></h1>
           <p className="a-rise mt-5 max-w-[44ch] text-[16px] leading-6" style={{ "--d": ".45s" } as CSSProperties}>Focused products for sales teams, clinics, agencies and every business that runs on the phone.</p>

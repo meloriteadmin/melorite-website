@@ -18,7 +18,7 @@ const reasonIcons = [Puzzle, Settings2, LayoutGrid, Timer, LockKeyhole, Trending
 export default function ProductsPage() {
   return (
     <PageTransition>
-      <StripHero crumbs={[{ name: "Products" }]} scene="mint" tag="Products" lines={["Different work,", { text: "the right workspace", soft: true }]} body="Four focused products for the people, conversations and everyday work that move your business forward." primary={{ label: "Book a demo", href: "/book-demo" }} secondary={{ label: "See the products", href: "#product-suite" }} cards={["pipeline", "appointments", "call", "approval", "report", "prescription", "tags", "followUp"]} />
+      <StripHero crumbs={[{ name: "Products" }]} scene="mesh" tag="Products" lines={["Different work,", { text: "the right workspace", soft: true }]} body="Four focused products for the people, conversations and everyday work that move your business forward." primary={{ label: "Book a demo", href: "/book-demo" }} secondary={{ label: "See the products", href: "#product-suite" }} cards={["pipeline", "appointments", "call", "approval", "report", "prescription", "tags", "followUp"]} />
 
       <section id="product-suite" className="section">
         <div className="wrap">
@@ -46,7 +46,7 @@ export default function ProductsPage() {
       </section>
 
       <SplitSection tag="One platform" lines={["Focused products,", "connected when you need them"]} body="Each product understands a different kind of work. Underneath, they share the same approach to records, ownership, access and reporting." actions={<><Btn href="/platform" arrow>See the platform</Btn><Btn href="/custom-solutions" tone="grey">Custom solutions</Btn></>}>
-        <Backdrop scene="silver" className="grid min-h-[420px] place-items-center rounded-[24px]"><div className="flex items-start max-sm:scale-[.78]"><Mini name="statement" width={210} className="a-float -rotate-6 shadow-2xl" /><Mini name="record" width={210} className="a-float -ml-14 mt-16 rotate-6 shadow-2xl" style={{ "--d": "-3s" } as React.CSSProperties} /></div></Backdrop>
+        <Backdrop scene="iris" className="grid min-h-[420px] place-items-center rounded-[24px]"><div className="flex items-start max-sm:scale-[.78]"><Mini name="statement" width={210} className="a-float -rotate-6 shadow-2xl" /><Mini name="record" width={210} className="a-float -ml-14 mt-16 rotate-6 shadow-2xl" style={{ "--d": "-3s" } as React.CSSProperties} /></div></Backdrop>
       </SplitSection>
 
       <section className="section">

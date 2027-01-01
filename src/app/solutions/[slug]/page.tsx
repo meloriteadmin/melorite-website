@@ -4,7 +4,7 @@ import { Eye, GitBranch, UserRound } from "lucide-react";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { CardTray, SplitHero, Workspace } from "@/components/site/sections";
 import { PageTransition } from "@/components/animation/PageTransition";
-import { Intro, productScene } from "@/components/ui/kit";
+import { Intro } from "@/components/ui/kit";
 import { pageMetadata } from "@/lib/seo";
 
 const solutions = {
@@ -24,7 +24,7 @@ export default async function SolutionPage({ params }: Props) {
   const icons = [UserRound, GitBranch, Eye];
   return (
     <PageTransition>
-      <SplitHero crumbs={[{ name: "Solutions" }, { name: solution.audience }]} tag={`For ${solution.audience}`} lines={[solution.title]} body={solution.description} primary={{ label: "Book a demo", href: `/book-demo?product=${solution.product}` }} secondary={{ label: "Explore the products", href: "/products" }} scene={productScene[solution.product]}><Workspace slug={solution.product} className="a-ring" /></SplitHero>
+      <SplitHero crumbs={[{ name: "Solutions" }, { name: solution.audience }]} tag={`For ${solution.audience}`} lines={[solution.title]} body={solution.description} primary={{ label: "Book a demo", href: `/book-demo?product=${solution.product}` }} secondary={{ label: "Explore the products", href: "/products" }} scene="mesh"><Workspace slug={solution.product} className="a-ring" /></SplitHero>
       <section className="section"><div className="wrap"><Intro tag="The outcome" lines={[solution.outcome]} /><CardTray items={solution.workflow.map((title) => ({ title, body: "" }))} columns={3} numbered /></div></section>
       <section className="section"><div className="wrap"><CardTray items={solution.capabilities.map(([title, body], i) => ({ title, body, icon: icons[i] }))} columns={3} /></div></section>
       <FinalCTA href={`/book-demo?product=${solution.product}`} title={`See Melorite with ${solution.audience.toLowerCase()} in mind`} text="Bring your current process and one recent example. We’ll focus the demo on the records, handoffs and decisions your team handles every day." />

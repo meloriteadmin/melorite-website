@@ -10,7 +10,7 @@ export const ogSize = { width: 1200, height: 630 };
 export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, backgroundImage: "radial-gradient(circle at 88% 50%, rgba(66,150,208,0.95) 0%, rgba(92,160,214,0.5) 24%, rgba(92,160,214,0) 48%), linear-gradient(168deg, #e6e6e6 8%, #dfe5e4 36%, #a9e0d6 70%, #6fdcc9 100%)", color: "#131313", fontFamily: "sans-serif", position: "relative" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, backgroundColor: "#dcecfb", backgroundImage: "radial-gradient(circle at 76% 22%, rgba(114,149,236,1) 0%, rgba(114,149,236,0.6) 20%, rgba(114,149,236,0) 50%), radial-gradient(circle at 100% 96%, rgba(79,209,200,1) 0%, rgba(79,209,200,0.6) 22%, rgba(79,209,200,0) 52%), radial-gradient(circle at 48% 110%, rgba(178,157,242,0.9) 0%, rgba(178,157,242,0.5) 22%, rgba(178,157,242,0) 48%), linear-gradient(90deg, #ffffff 0%, #cfeafd 100%)", color: "#131313", fontFamily: "sans-serif", position: "relative" }}>
         <div style={{ display: "flex", alignSelf: "flex-start" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} width={272} height={52} alt="Melorite" />

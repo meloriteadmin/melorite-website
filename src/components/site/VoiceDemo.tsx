@@ -27,7 +27,7 @@ export function VoiceDemo() {
             <h3 className="t-title mt-auto">{current.title}</h3><p className="mt-3 max-w-[46ch] text-white/80">{current.body}</p>
             <Btn href="/book-demo?product=ai-calling" tone="accent" className="mt-7 w-fit hover:!bg-white hover:!text-ink">Hear it in a demo</Btn>
           </div>
-          <Backdrop scene="horizon" className="flex min-h-[420px] flex-col justify-center gap-3 rounded-xl p-5 md:p-8">
+          <Backdrop scene="glacier" className="flex min-h-[420px] flex-col justify-center gap-3 rounded-xl p-5 md:p-8">
             <div key={active} className="grid gap-3" aria-live="polite">{current.lines.map((line, i) => <p key={line} className={`a-rise max-w-[88%] rounded-2xl p-4 shadow-lg ${i % 2 ? "ml-auto rounded-br-sm bg-brand text-white" : "rounded-bl-sm bg-white"}`} style={{ "--d": `${i * 0.35}s` } as React.CSSProperties}><span className={`mb-1 block text-[13px] ${i % 2 ? "text-white/85" : "text-mute"}`}>{i % 2 ? "Caller" : "Assistant"}</span>{line}</p>)}</div>
           </Backdrop>
         </div>

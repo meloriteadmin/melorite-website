@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animation/Reveal";
 import { Mini, productMinis } from "@/components/visuals/MiniCards";
-import { Backdrop, productScene } from "@/components/ui/kit";
-import { resourceHref, type Resource } from "@/data/resources";
+import { Backdrop, cardScenes } from "@/components/ui/kit";
+import { resourceHref, resources, type Resource } from "@/data/resources";
 import { cn } from "@/lib/utils";
 
 export const resourceType = (item: Resource) => item.kind === "blog" ? "Article" : item.kind === "guides" ? "Guide" : "Illustrative example";
 export const readingTime = (item: Resource) => `${Math.max(2, Math.ceil(item.sections.flatMap((part) => [...part.paragraphs, ...part.steps]).join(" ").split(/\s+/).length / 200))} min read`;
 
+/** Each article keeps its own gradient everywhere it appears. */
+export const resourceScene = (item: Resource) => cardScenes[Math.max(0, resources.findIndex((r) => r.slug === item.slug)) % cardScenes.length];
+
 /** Gradient with the product's own interface card floating on it. */
 export function Cover({ item, className, width = 190, children }: { item: Resource; className?: string; width?: number; children?: React.ReactNode }) {
   const pick = item.kind === "blog" ? 0 : item.kind === "guides" ? 1 : 2;
   return (
-    <Backdrop scene={productScene[item.product] ?? "mint"} className={className}>
+    <Backdrop scene={resourceScene(item)} className={className}>
       <div className={cn("absolute left-1/2 -translate-x-1/2", children ? "top-[12%]" : "top-1/2 -translate-y-1/2", ["rotate-3", "-rotate-3", "rotate-2"][pick])}><Mini name={(productMinis[item.product] ?? productMinis.crm)[pick]} width={width} className="shadow-2xl" /></div>
       {children}
     </Backdrop>

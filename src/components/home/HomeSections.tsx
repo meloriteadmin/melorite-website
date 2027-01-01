@@ -41,7 +41,7 @@ export function About() {
           <Reveal kind="slide"><h2 className="t-h2 lg:!leading-[1.32]">Business software that already understands <span className={`${iconChip} bg-brand`} aria-hidden><Workflow className="size-[.5em]" /></span> how you work <span className="second">and grows</span> <span className={`${iconChip} bg-ink`} aria-hidden><ArrowUpRight className="size-[.5em]" /></span> <span className="second">as you do</span></h2></Reveal>
         </div>
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-6">
-          <Reveal kind="slide" className={`${card} bg-[#ececec]`}>
+          <Reveal kind="slide" className={`${card} g-lagoon`}>
             <div className="-mx-5 grid gap-1.5" aria-hidden>{words.map((row, i) => <Marquee key={i} seconds={22} reverse={i === 1} className="[--gap:6px]">{row.map((x) => <span key={x} className="whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-[13px] leading-5">{x}</span>)}</Marquee>)}</div>
             <p className="mt-auto">Focused products</p><p className={stat}><CountUp to={4} /></p>
           </Reveal>
@@ -50,9 +50,9 @@ export function About() {
             <p className="mt-auto max-w-[28ch]">Answers calls when the office is closed and passes the details to your team.</p>
           </Reveal>
           <Reveal kind="slide" className="h-[238px]">
-            <Link href="/platform" className="zoom block h-full rounded-[24px]"><Backdrop scene="azure" className="flex h-full flex-col justify-end rounded-[24px] p-5"><p className={stat}><CountUp to={1} /></p><p>Shared platform underneath every Melorite product.</p></Backdrop></Link>
+            <Link href="/platform" className="zoom block h-full rounded-[24px]"><Backdrop scene="berry" className="flex h-full flex-col justify-end rounded-[24px] p-5"><p className={stat}><CountUp to={1} /></p><p>Shared platform underneath every Melorite product.</p></Backdrop></Link>
           </Reveal>
-          <Reveal kind="slide" className={`${card} bg-[#ececec]`}>
+          <Reveal kind="slide" className={`${card} g-apricot`}>
             <p>From first demo to going live</p><p className={stat}><CountUp to={3} /> steps</p>
             <p className="mt-auto max-w-[30ch]">Set up around the way your team works, with support after launch.</p>
           </Reveal>
@@ -75,7 +75,7 @@ export function ClosingCards() {
           <Btn href={site.demoHref} tone="accent" arrow className="mt-8 [&_.arr]:!bg-white [&_.arr]:!text-ink">Book a demo</Btn>
         </Reveal>
         <Reveal kind="grow" className="rounded-[24px]">
-          <Backdrop scene="tide" className={card}><p className="tag">Get started</p><h2 className="t-h2 max-w-[13ch]">See Melorite working with your own process</h2></Backdrop>
+          <Backdrop scene="mesh" className={card}><p className="tag">Get started</p><h2 className="t-h2 max-w-[13ch]">See Melorite working with your own process</h2></Backdrop>
         </Reveal>
       </div>
     </section>

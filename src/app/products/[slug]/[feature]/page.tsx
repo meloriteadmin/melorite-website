@@ -7,7 +7,7 @@ import { FinalCTA } from "@/components/site/FinalCTA";
 import { SplitHero, Workspace } from "@/components/site/sections";
 import { PageTransition } from "@/components/animation/PageTransition";
 import { Reveal } from "@/components/animation/Reveal";
-import { CheckItem, Faq, Intro, productScene } from "@/components/ui/kit";
+import { CheckItem, Faq, Intro } from "@/components/ui/kit";
 import { featurePage, featurePages } from "@/data/feature-pages";
 import { productBySlug } from "@/data/products";
 import { jsonLd, pageMetadata } from "@/lib/seo";
@@ -42,7 +42,7 @@ export default async function ProductFeaturePage({ params }: Props) {
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-      <SplitHero crumbs={[{ name: "Products", href: "/products" }, { name: product.short, href: `/products/${slug}` }, { name: page.title }]} schema={false} icon={productIcons[product.icon]} tag={page.eyebrow} lines={[page.title]} body={page.description} primary={{ label: "Book a demo", href: `/book-demo?product=${slug}` }} secondary={{ label: "How it works", href: "#how-it-works" }} scene={productScene[slug]}>
+      <SplitHero crumbs={[{ name: "Products", href: "/products" }, { name: product.short, href: `/products/${slug}` }, { name: page.title }]} schema={false} icon={productIcons[product.icon]} tag={page.eyebrow} lines={[page.title]} body={page.description} primary={{ label: "Book a demo", href: `/book-demo?product=${slug}` }} secondary={{ label: "How it works", href: "#how-it-works" }} scene="mesh">
         <Workspace slug={slug} className="a-ring" />
       </SplitHero>
       <section id="how-it-works" className="section"><div className="wrap"><Intro tag="The outcome" lines={[page.promise]} /><ol className="tray grid-cols-2 lg:grid-cols-6">{page.workflow.map((step, i) => <Reveal as="li" key={step} kind="card" delay={i * 0.06} className="panel flex min-h-[150px] flex-col justify-between"><span className="t-mono !text-[14px] text-brand-600">{String(i + 1).padStart(2, "0")}</span><span className="text-[18px] leading-6 tracking-[-.03em]">{step}</span></Reveal>)}</ol></div></section>

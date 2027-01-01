@@ -27,7 +27,7 @@ export function ContactEditorial() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><SocialLinks className="bg-ink text-white hover:bg-brand" /><Btn href="/book-demo">Book a demo</Btn></div>
           </div>
-          <Backdrop scene="mint" animate className="grid min-h-[760px] place-items-center rounded-[24px] p-3 md:p-10 lg:justify-items-end">
+          <Backdrop scene="mesh" animate className="grid min-h-[760px] place-items-center rounded-[24px] p-3 md:p-10 lg:justify-items-end">
             <div className="a-rise w-full max-w-[560px]" style={{ "--d": ".2s" } as React.CSSProperties}><ContactForm defaultType="sales" /></div>
           </Backdrop>
         </div>

@@ -18,7 +18,7 @@ export function CityHero({ eyebrow, icon: Icon, title, lead, slug, cta = "Book a
       <div className="rail-inner grid min-h-[min(900px,calc(100svh-60px))] items-end gap-12 pb-[clamp(48px,7vw,96px)] pt-[clamp(72px,12vw,180px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center lg:gap-[clamp(32px,6vw,110px)]">
         <div className="max-w-[580px]">
           <p className="mono-label flex items-center gap-2.5 text-[#111735]/65">
-            {Icon ? <Icon className="size-[18px]" strokeWidth={1.6} /> : <LogoMark tone="light" className="w-[22px]" />}
+            {Icon ? <Icon className="size-[18px]" strokeWidth={1.6} /> : <LogoMark light className="w-[22px]" />}
             {eyebrow}
           </p>
           <h1 className="h-hero mt-7">{title}</h1>

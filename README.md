@@ -75,3 +75,15 @@ Details chosen elsewhere (Workspace Builder, Solution Finder, product/industry d
 - [ ] Publish Privacy Policy and Terms, then set `NEXT_PUBLIC_PRIVACY_URL` / `NEXT_PUBLIC_TERMS_URL` — the form collects personal data
 - [ ] Review the industry photographs (or replace them with your own)
 - [ ] Replace or approve the logo asset (`public/brand/`) — the platform app currently uses a different "bars" mark
+
+## Going live
+
+1. Node.js 20.9 or newer on the server.
+2. Put the new code on the server, then run `npm ci` and `npm run build`, and restart the site (`npm start`).
+3. Environment settings live on the server, not in the repository. Set them **before** `npm run build`, because the `NEXT_PUBLIC_` values are built into the pages.
+   - `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`: shown on the site. If missing or blank, the defaults in `src/data/site.ts` are used. Remove or update any older values.
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`: needed for the enquiry form.
+   - `CONTACT_EMAIL`: inbox that receives enquiries.
+   - Optional: `GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+4. The reverse proxy must pass `Host`, `X-Forwarded-Proto` and `X-Forwarded-For`, which the www redirect and the form's rate limit rely on.
+5. After launch: send one test enquiry, open a few pages on a phone, and submit `https://www.melorite.com/sitemap.xml` in Google Search Console.

@@ -1,18 +1,14 @@
-import { ManagedPanel } from "@/components/reference-style/ManagedPanel";
-import { CapabilityRail } from "@/components/site/CapabilityRail";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import { AppWindow, LayoutDashboard, Plug, Plus } from "lucide-react";
+import { AppWindow, Blocks, Cable, ChartNoAxesColumn, GitBranch, LayoutDashboard, Plug, Route, UsersRound, Workflow } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 import { customBuilds, customSteps } from "@/data/products";
 import { PageTransition } from "@/components/animation/PageTransition";
-import { Reveal } from "@/components/animation/Reveal";
-import { InnerHero } from "@/components/site/InnerHero";
 import { FinalCTA } from "@/components/site/FinalCTA";
-import styles from "./CustomSolutions.module.css";
-import { FolderCollections } from "@/components/site/FolderCollections";
-import Timeline from "@/components/ui/timeline";
+import { CardTray, PlainHero, SplitSection } from "@/components/site/sections";
 import { WorkflowGraph } from "@/components/site/WorkflowGraph";
+import { StorySlider } from "@/components/site/StorySlider";
+import { Reveal } from "@/components/animation/Reveal";
+import { Btn, CheckItem, Faq, Intro, Backdrop } from "@/components/ui/kit";
 
 export const metadata: Metadata = pageMetadata("/custom-solutions", "Custom Business Software Development", "Extend Melorite with custom CRM development, business workflow automation, customer portals, dashboards and software integrations. Discuss your process.");
 
@@ -39,94 +35,42 @@ const faqs = [
 ] as const;
 
 const capabilities = [
-  { Icon: Plug, label: "Integrations", title: "Connect the tools that matter.", body: "Where supported, we can connect Melorite with the systems your business already depends on.", dark: true },
-  { Icon: LayoutDashboard, label: "Portals", title: "Give each audience a clear view.", body: "Create focused customer, partner or team portals with the right information and actions." },
-  { Icon: AppWindow, label: "Complete software", title: "Build a separate application.", body: "When extending a product is not the right answer, we can plan and build an application around the requirement." },
+  { Icon: Plug, label: "Integrations", title: "Connect the tools that matter", body: "Where supported, we can connect Melorite with the systems your business already depends on." },
+  { Icon: LayoutDashboard, label: "Portals", title: "Give each audience a clear view", body: "Create focused customer, partner or team portals with the right information and actions." },
+  { Icon: AppWindow, label: "Complete software", title: "Build a separate application", body: "When extending a product is not the right answer, we can plan and build an application around the requirement." },
 ] as const;
+
+const project = "/contact?enquiry=custom&product=custom-solution";
+const caseIcons = [Workflow, GitBranch, LayoutDashboard, Cable];
+const useIcons = [Route, UsersRound, AppWindow, ChartNoAxesColumn];
 
 export default function CustomSolutionsPage() {
   return (
-    <div data-custom-solution-design><PageTransition><Breadcrumbs items={[{ name: "Custom Solutions" }]} />
-      <InnerHero label="Custom Business Software Development" title="Software built around exactly how you work." body="Extend a Melorite product or build an internal system around your workflow, users and decisions. Agree the scope before development begins." primary={{ label: "Discuss your project", href: "/contact?enquiry=custom&product=custom-solution" }} secondary={{ label: "See how it works", href: "#how-it-works" }} mesh="calling"><div className="mx-auto max-w-[1080px]"><WorkflowGraph /></div></InnerHero>
+    <div data-custom-solution-design>
+      <PageTransition>
+        <PlainHero crumbs={[{ name: "Custom Solutions" }]} tag="Custom business software" size="t-display" lines={["Software built around", { text: "exactly how you work", soft: true }]} body="Extend a Melorite product or build an internal system around your workflow, users and decisions. Agree the scope before development begins." primary={{ label: "Discuss your project", href: project }} secondary={{ label: "See how it works", href: "#how-it-works" }}>
+          <Backdrop scene="sage" className="rounded-[24px] p-3 md:p-10 lg:p-16"><div className="mx-auto max-w-[1000px]"><WorkflowGraph /></div></Backdrop>
+        </PlainHero>
 
-      <section data-nav="light" className="py-[clamp(72px,9vw,120px)] text-[#111735]">
-        <div className="rail-inner mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-20">
-          <Reveal><p className="eyebrow-pill">When it makes sense</p><h2 className="h-section mt-5 max-w-[14ch]">When the workflow matters more than the template.</h2></Reveal>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {customCases.map(([title, body], i) => (
-              <Reveal key={title} delay={i * .05} className="glass glass-sheen glass-lift flex min-h-[220px] flex-col rounded-[16px] p-6">
-                <span className="grid size-10 place-items-center rounded-full bg-[#5f63f2]/12 text-[13px] font-bold text-[#4b4fe0]">0{i + 1}</span>
-                <h3 className="mt-auto pt-8 text-[20px] font-semibold tracking-[-.03em]">{title}</h3>
-                <p className="mt-2 text-[15px] leading-[1.55] text-[#111735]/58">{body}</p>
-              </Reveal>
-            ))}
+        <section className="section"><div className="wrap"><Intro tag="When it makes sense" lines={["When the workflow matters", "more than the template"]} /><CardTray items={customCases.map(([title, body], i) => ({ title, body, icon: caseIcons[i] }))} /></div></section>
+
+        <SplitSection tag="What we build" lines={["What we can", "build for you"]} body="A process of your own. A team that has outgrown spreadsheets. A product that needs to do a little more. Custom work can also build on the shared records, permissions and workflows of the Melorite platform." actions={<><Btn href={project} arrow>Discuss your project</Btn><Btn href="/platform" tone="grey">See the platform</Btn></>}>
+          <div className="panel-grey panel-ink md:!p-8"><span className="tile"><Blocks /></span><ul className="mt-10 grid gap-1">{customBuilds.map((name) => <CheckItem key={name} className="border-t border-white/12 py-4 text-[17px]">{name}</CheckItem>)}</ul></div>
+        </SplitSection>
+
+        <section id="how-it-works" className="section"><div className="wrap"><Intro tag="How it works" lines={["From first conversation", "to launch"]} body="We plan the solution, build it in useful stages and help you launch." /><CardTray items={customSteps.map(([title, body]) => ({ title, body }))} columns={5} numbered /></div></section>
+
+        <section className="section">
+          <div className="wrap"><Intro tag="Built around your business" lines={["Connect what you have,", "build what you need"]} />
+            <div className="tray lg:grid-cols-3">{capabilities.map(({ Icon, label, title, body }, i) => <Reveal key={label} kind="card" delay={i * 0.1} className={`panel flex min-h-[340px] flex-col ${i === 1 ? "panel-accent" : ""}`}><div className="flex items-center gap-3"><span className={`tile ${i === 1 ? "tile-ink" : ""}`}><Icon /></span><p className="t-mono !text-[14px]">{label}</p></div><h3 className="t-title mt-auto pt-10">{title}</h3><p className={`mt-3 ${i === 1 ? "text-white/90" : "text-mute"}`}>{body}</p></Reveal>)}</div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section data-nav="light" className="py-[clamp(64px,8vw,120px)] text-[#111735]">
-        <div className="rail-inner">
-          <Reveal><p className="eyebrow-pill">What we build</p><h2 className="h-section mt-5">What we can build for you</h2></Reveal>
-          <FolderCollections
-            className="mt-10"
-            collections={[0, 2, 4].map((start, i) => ({
-              label: ["Product extensions", "Connected operations", "Purpose-built software"][i],
-              meta: "2 capabilities",
-              art: (["aurora", "verdant", "dusk"] as const)[i],
-              files: customBuilds.slice(start, start + 2).map((name) => ({ name, meta: "Discuss this capability", href: "/contact" })),
-            }))}
-          />
-        </div>
-      </section>
-
-      <ManagedPanel />
-      <div id="how-it-works" className="scroll-mt-16">
-        <Timeline
-          eyebrow="How it works"
-          title="From first conversation to launch."
-          periodLabel="Discovery to ongoing support"
-          items={customSteps.map(([title, body], i) => ({ id: `custom-step-${i + 1}`, label: `Stage ${String(i + 1).padStart(2, "0")}`, title, content: body }))}
-        />
-      </div>
-
-      <section data-nav="light" className={styles.capabilities}>
-        <div className="rail-inner"><div className={styles.heading}><p>Built around your business</p><h2>Connect what you have.<br/>Build what you need.</h2></div>
-          <div className={styles.rows}>{capabilities.map(({Icon,label,title,body},i)=><Reveal key={label} className={styles.row}><span className={styles.number}>0{i+1}</span><span className={styles.icon}><Icon size={25} strokeWidth={1.4}/></span><div><p>{label}</p><h3>{title}</h3></div><p className={styles.body}>{body}</p></Reveal>)}</div>
-          <div className={styles.fit}><span>Made for your next step</span><h2>When your business<br/>needs its own way forward.</h2><div><p>A process of your own. A team that has outgrown spreadsheets. A product that needs to do a little more. Custom work can also build on the shared records, permissions and workflows of the Melorite platform.</p><div className="flex flex-wrap gap-3"><a href="/contact?enquiry=custom&product=custom-solution" className="pill pill-dark">Let’s explore the possibilities ↗</a><a href="/platform" className="pill pill-glass">Explore the Melorite platform</a></div></div></div>
-        </div>
-      </section>
-
-      <section data-nav="light" className="py-[clamp(72px,9vw,116px)] text-[#111735]">
-        <div className="rail-inner mx-auto max-w-[1400px]">
-          <Reveal><p className="eyebrow-pill">Example use cases</p><h2 className="h-section mt-5 max-w-[14ch]">Specific software for specific work.</h2></Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {useCases.map(([title, body], i) => (
-              <Reveal key={title} delay={(i % 2) * .05} className="glass glass-sheen glass-lift flex min-h-[230px] flex-col rounded-[16px] p-7">
-                <p className="mono-label text-[#4b4fe0]">Sample 0{i + 1}</p>
-                <h3 className="mt-auto pt-8 text-[24px] font-semibold tracking-[-.035em]">{title}</h3>
-                <p className="mt-3 max-w-[48ch] text-[15.5px] leading-[1.55] text-[#111735]/58">{body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section data-nav="light" className="py-[clamp(72px,9vw,116px)] text-[#111735]">
-        <div className="rail-inner mx-auto max-w-[920px]">
-          <Reveal className="text-center"><p className="eyebrow-pill">FAQ</p><h2 className="h-section mx-auto mt-5">Questions before discovery.</h2></Reveal>
-          <div className="mt-10 space-y-3">
-            {faqs.map(([question, answer]) => (
-              <details key={question} className="glass group rounded-[16px] px-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-semibold tracking-[-.02em]"><span>{question}</span><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#5f63f2]/12 text-[#4b4fe0] transition-transform group-open:rotate-45"><Plus className="size-4" /></span></summary>
-                <p className="max-w-[68ch] pb-6 text-[15.5px] leading-[1.6] text-[#111735]/60">{answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CapabilityRail />
-      <FinalCTA href="/contact?enquiry=custom&product=custom-solution" label="Discuss your project" title="Discuss your project." text="Share what’s slowing you down. We’ll help identify whether a product extension or a complete custom application is the better fit." />
-    </PageTransition></div>
+        <section className="section"><div className="wrap"><Intro tag="Example use cases" lines={["Specific software", "for specific work"]} body="Sample projects that show the kind of work a custom solution can cover." /><CardTray items={useCases.map(([title, body], i) => ({ title, body, icon: useIcons[i], note: `Sample ${i + 1}` }))} /></div></section>
+        <StorySlider />
+        <section className="section"><div className="wrap"><Intro tag="FAQ" lines={["Questions before discovery"]} /><Faq items={faqs.map(([question, answer]) => ({ question, answer }))} /></div></section>
+        <FinalCTA href={project} label="Discuss your project" title="Tell us what’s slowing you down" text="We’ll help identify whether a product extension or a complete custom application is the better fit." />
+      </PageTransition>
+    </div>
   );
 }

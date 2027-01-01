@@ -1,31 +1,33 @@
 import Link from "next/link";
-import { Headset, Orbit, Stethoscope, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Headset, Orbit, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { menuProducts, productHref } from "@/data/products";
 import { NavigationMenuLink } from "@/components/ui/navigation-menu";
 
 export const productIcons: Record<string, LucideIcon> = { Users, Stethoscope, Headset, Orbit };
 
+const item = "group/item flex flex-row items-start gap-3 rounded-xl bg-white p-4 text-ink transition-colors hover:bg-brand-50 focus:bg-brand-50";
+
 export function ProductsMenu() {
   return (
-    <div className="w-[min(640px,90vw)] p-3 text-[#111735]">
-      <div className="mt-2 border-t border-black/[.07] pt-2">
-        <NavigationMenuLink asChild><Link href="/products" className="flex-row justify-between rounded-xl px-3 py-2 text-[13px] text-black/60 hover:bg-white/70 hover:text-black">All Products <span aria-hidden>→</span></Link></NavigationMenuLink>
-      </div>
-      <ul className="grid gap-1 sm:grid-cols-2">
+    <div className="w-[min(680px,92vw)]">
+      <ul className="grid gap-2 sm:grid-cols-2">
         {menuProducts.map((p) => {
-          const I = productIcons[p.icon];
+          const Icon = productIcons[p.icon];
           return (
-            <li key={p.slug}>
+            <li key={p.slug} className="flex">
               <NavigationMenuLink asChild>
-                <Link href={productHref(p.slug)} className="flex-row items-start gap-3 rounded-2xl p-3 hover:bg-white/70">
-                  <span className="icon-chip !size-9 !rounded-xl shrink-0"><I className="size-4" /></span>
-                  <span><span className="block text-[14px] font-medium">{p.menuLabel ?? p.short}</span><span className="mt-0.5 block text-[12px] leading-snug text-black/50">{p.summary}</span></span>
+                <Link href={productHref(p.slug)} className={`${item} w-full`}>
+                  <span className="tile"><Icon className="text-white" /></span>
+                  <span><span className="block text-[17px] font-medium leading-6 tracking-[-.04em]">{p.menuLabel ?? p.short}</span><span className="mt-1 block text-[14px] leading-5 text-mute">{p.summary}</span></span>
                 </Link>
               </NavigationMenuLink>
             </li>
           );
         })}
       </ul>
+      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        {[["All products", "/products"], ["Melorite platform", "/platform"]].map(([label, href]) => <NavigationMenuLink asChild key={href}><Link href={href} className="flex flex-row items-center justify-between rounded-xl bg-ink px-4 py-3 text-[15px] text-white transition-colors hover:bg-brand hover:text-white focus:bg-brand focus:text-white">{label}<ArrowUpRight className="size-4 text-white" /></Link></NavigationMenuLink>)}
+      </div>
     </div>
   );
 }
@@ -34,7 +36,7 @@ export const secondaryMenus = {
   resources: [
     ["Blog", "/resources/blog", "Practical ideas for everyday business operations."],
     ["Guides", "/resources/guides", "Work through a complete business process."],
-    ["Case Studies", "/resources/case-studies", "Customer stories and verified outcomes."],
+    ["Case Studies", "/resources/case-studies", "Illustrative workflows, explained step by step."],
   ],
   company: [
     ["About Melorite", "/company", "What we build, why we exist and how we work."],
@@ -44,19 +46,14 @@ export const secondaryMenus = {
 
 export function SimpleMenu({ type }: { type: keyof typeof secondaryMenus }) {
   return (
-    <div className="w-[min(390px,90vw)] p-3 text-[#111735]">
-      <ul className="space-y-1">
-        {secondaryMenus[type].map(([label, href, description]) => (
-          <li key={href}>
-            <NavigationMenuLink asChild>
-              <Link href={href} className="block rounded-2xl p-3 hover:bg-white/70">
-                <span className="block text-[14px] font-medium">{label}</span>
-                <span className="mt-1 block text-[12px] leading-snug text-black/50">{description}</span>
-              </Link>
-            </NavigationMenuLink>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="grid w-[min(380px,90vw)] gap-2">
+      {secondaryMenus[type].map(([label, href, description]) => (
+        <li key={href}>
+          <NavigationMenuLink asChild>
+            <Link href={href} className={`${item} !block`}><span className="block text-[17px] font-medium leading-6 tracking-[-.04em]">{label}</span><span className="mt-1 block text-[14px] leading-5 text-mute">{description}</span></Link>
+          </NavigationMenuLink>
+        </li>
+      ))}
+    </ul>
   );
 }

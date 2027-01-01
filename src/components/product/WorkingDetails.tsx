@@ -1,14 +1,31 @@
-import { Check, ClipboardList, GitBranch, LayoutDashboard } from "lucide-react";
+import { ClipboardList, GitBranch, LayoutDashboard } from "lucide-react";
 import { Reveal } from "@/components/animation/Reveal";
-import { ProductSymbol } from "@/components/brand/ProductSymbol";
+import { Mini, TiltedPair, productMinis } from "@/components/visuals/MiniCards";
 import { productBySlug } from "@/data/products";
 import { productDetails } from "@/data/product-details";
-import styles from "./WorkingDetails.module.css";
-export function WorkingDetails({slug}:{slug:string}){
- const product=productBySlug(slug)!;const detail=productDetails[slug];
- return <section className={styles.section} aria-labelledby={`${slug}-working-details`}><div className="rail-inner"><Reveal className={styles.heading}><h2 id={`${slug}-working-details`}>The details that keep<br/>your day moving.</h2><p>Context, ownership and the next step, kept together in {product.name}.</p></Reveal><div className={styles.grid}>
-  <Reveal className={`${styles.card} ${styles.wide} ${styles.colour}`}><div className={styles.recordVisual}><div className={styles.backText}>{detail.workflow.map((step,i)=><p key={step}><span>0{i+1}</span>{step}</p>)}</div><div className={styles.inspector}><div className={styles.recordTop}><ProductSymbol slug={slug}/><span>{product.short}</span></div>{[['Working context','Connected records'],['Responsibility','Clear owner'],['Next step','Ready to follow up']].map(([title,value],i)=><div className={styles.field} key={title}><span>{title}</span><strong>{value}</strong><div><i style={{width:`${62+i*12}%`}}/></div></div>)}<span className={styles.saved}><Check size={13}/>Context stays with the work</span></div></div><div className={styles.copy}><h3>One record. The whole context.</h3><p>Keep the details behind the task close, so the next person can pick up where the work left off.</p></div></Reveal>
-  <Reveal className={`${styles.card} ${styles.wide}`}><div className={styles.cardsVisual}>{detail.chapters.map((chapter,i)=><div key={chapter.eyebrow} className={styles.miniCard}><div className={`${styles.miniArt} ${styles[`tone${i}`]}`}><ProductSymbol slug={slug}/></div><span>{chapter.eyebrow}</span></div>)}</div><div className={styles.copy}><h3>A working view for every step.</h3><p>Move through {detail.workflow.slice(0,3).map(step=>step.toLowerCase()).join(', ')} and the work that follows, without losing the thread.</p></div></Reveal>
-  {[[ClipboardList,'Clear next actions','Keep the next task visible beside the record it belongs to.'],[GitBranch,'Connected handoffs','Give the next person the history and detail needed to act.'],[LayoutDashboard,'A useful daily view','See the work that is moving and the items needing attention.']].map(([Icon,title,copy])=>{const I=Icon as typeof Check;return <Reveal key={title as string} className={`${styles.card} ${styles.small}`}><I/><h3>{title as string}</h3><p>{copy as string}</p></Reveal>;})}
- </div></div></section>
+
+export function WorkingDetails({ slug }: { slug: string }) {
+  const product = productBySlug(slug)!;
+  const detail = productDetails[slug];
+  const minis = productMinis[slug];
+  return (
+    <section className="section" aria-labelledby={`${slug}-working-details`}>
+      <div className="wrap">
+        <div className="intro"><Reveal><p className="tag">Every day</p></Reveal><Reveal className="mt-5"><h2 id={`${slug}-working-details`} className="t-h2">The details that keep<br />your day moving.</h2></Reveal><Reveal className="t-body mt-5">Context, ownership and the next step, kept together in {product.name}.</Reveal></div>
+        <div className="tray lg:grid-cols-2">
+          <Reveal kind="card" className="panel flex flex-col overflow-hidden text-center">
+            <div className="grid h-[320px] place-items-center"><TiltedPair back="record" front={minis[0] === "call" ? "followUp" : minis[0]} width={190} /></div>
+            <h3 className="t-h3">One record. The whole context.</h3><p className="t-body mx-auto mb-3 mt-3 max-w-[52ch]">Keep the details behind the task close, so the next person can pick up where the work left off.</p>
+          </Reveal>
+          <Reveal kind="card" delay={0.1} className="panel flex flex-col overflow-hidden text-center">
+            <div className="flex h-[320px] flex-col items-center justify-center gap-5"><div className="flex justify-center gap-3">{minis.map((name, i) => <Mini key={name} name={name} width={150} className={`tilt-shadow ${i === 1 ? "-translate-y-3" : "translate-y-3 max-sm:hidden"}`} />)}</div></div>
+            <h3 className="t-h3">A working view for every step</h3><p className="t-body mx-auto mb-3 mt-3 max-w-[52ch]">Move through {detail.workflow.slice(0, 3).map((step) => step.startsWith("Melorite") ? step : step.toLowerCase()).join(", ")} and the work that follows, without losing the thread.</p>
+          </Reveal>
+          <div className="grid gap-[inherit] md:grid-cols-3 lg:col-span-2">
+            {([[ClipboardList, "Clear next actions", "Keep the next task visible beside the record it belongs to."], [GitBranch, "Connected handoffs", "Give the next person the history and detail needed to act."], [LayoutDashboard, "A useful daily view", "See the work that is moving and the items needing attention."]] as const).map(([Icon, title, copy], i) => <Reveal key={title} kind="card" delay={i * 0.08} className="panel flex min-h-[210px] flex-col"><span className="tile"><Icon /></span><h3 className="t-h3 mt-auto pt-6">{title}</h3><p className="t-body mt-2">{copy}</p></Reveal>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

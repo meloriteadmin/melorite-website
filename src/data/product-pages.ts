@@ -55,14 +55,14 @@ export const productPages: Record<string, ProductPageContent> = {
   },
   clinic: {
     slug: "clinic",
-    eyebrow: "Melo Clinic",
+    eyebrow: "MeloCare",
     headline: ["Simplifying Clinic Operations.", "Enhancing Patient Care."],
     subhead: "Appointments, patient records, prescriptions and billing in one simple system.",
     problemThing: "patient record",
     problemTitle: "Patient care needs context, not more paperwork.",
     problemCopy: [
       "A patient calls after hours. The front desk cannot see the last prescription. A follow-up is meant to happen, but nobody owns it.",
-      "Small gaps make care feel disjointed. That’s why we built Melo Clinic.",
+      "Small gaps make care feel disjointed. That’s why we built MeloCare.",
     ],
     staleWarning: "6 of 8 patient fields are missing or outdated",
     workspace: "clinic workspace",

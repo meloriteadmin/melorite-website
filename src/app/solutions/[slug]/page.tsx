@@ -1,12 +1,10 @@
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { Eye, GitBranch, UserRound } from "lucide-react";
 import { FinalCTA } from "@/components/site/FinalCTA";
+import { CardTray, SplitHero, Workspace } from "@/components/site/sections";
 import { PageTransition } from "@/components/animation/PageTransition";
-import { Reveal } from "@/components/animation/Reveal";
-import { SceneStage } from "@/components/product/Scenes";
+import { Intro, productScene } from "@/components/ui/kit";
 import { pageMetadata } from "@/lib/seo";
 
 const solutions = {
@@ -23,5 +21,13 @@ export default async function SolutionPage({ params }: Props) {
   const { slug } = await params;
   const solution = solutions[slug as keyof typeof solutions];
   if (!solution) notFound();
-  return <PageTransition><Breadcrumbs items={[{ name: "Solutions" }, { name: solution.audience }]} /><section data-nav="light" className="hero-bg px-3 pb-6 pt-10 text-[#111735] sm:px-5"><div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-[clamp(38px,6vw,84px)] sm:px-12 xl:grid-cols-[.9fr_1.1fr]"><Reveal><p className="eyebrow-pill">For {solution.audience}</p><h1 className="h-hero mt-7 max-w-[14ch] xl:!text-[clamp(3.3rem,4.5vw,4.7rem)]">{solution.title}</h1><p className="mt-7 max-w-[48ch] text-[18px] leading-[1.6] text-[#111735]/64">{solution.description}</p><div className="mt-9 flex flex-wrap gap-3"><Link href={`/book-demo?product=${solution.product}`} className="pill pill-dark h-12 px-7">Book a demo<ArrowRight className="size-4" /></Link><Link href={`/products/${solution.product}`} className="pill pill-glass h-12 px-7">Explore the product</Link></div></Reveal><Reveal delay={.08}><div className="window mx-auto max-w-[760px] rounded-[24px] p-3 sm:p-4"><SceneStage slug={solution.product} variant="b" className="!rounded-[16px]" /><p className="preview-label mt-4 text-center">Illustrative workspace · sample data</p></div></Reveal></div></section><section data-nav="light" className="py-[clamp(72px,9vw,120px)] text-[#111735]"><div className="rail-inner"><Reveal className="mx-auto max-w-[840px] text-center"><p className="eyebrow-pill">The outcome</p><h2 className="h-section mx-auto mt-5">{solution.outcome}</h2></Reveal><ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">{solution.workflow.map((step, index) => <li key={step} className="glass rounded-[16px] p-5"><span className="mono-label text-[#4b4fe0]">0{index + 1}</span><p className="mt-4 font-semibold">{step}</p></li>)}</ol></div></section><section data-nav="light" className="py-[clamp(64px,8vw,112px)] text-[#111735]"><div className="rail-inner grid gap-5 lg:grid-cols-3">{solution.capabilities.map(([title, body], index) => <Reveal key={title} delay={index * .05} className="glass glass-sheen min-h-[280px] rounded-[20px] p-7"><span className="icon-chip"><Check className="size-4" /></span><h2 className="h-card mt-8">{title}</h2><p className="mt-4 text-[15.5px] leading-[1.65] text-[#111735]/60">{body}</p></Reveal>)}</div></section><FinalCTA href={`/book-demo?product=${solution.product}`} title={`See Melorite with ${solution.audience.toLowerCase()} in mind.`} text="Bring your current process and one recent example. We’ll focus the demo on the records, handoffs and decisions your team handles every day." /></PageTransition>;
+  const icons = [UserRound, GitBranch, Eye];
+  return (
+    <PageTransition>
+      <SplitHero crumbs={[{ name: "Solutions" }, { name: solution.audience }]} tag={`For ${solution.audience}`} lines={[solution.title]} body={solution.description} primary={{ label: "Book a demo", href: `/book-demo?product=${solution.product}` }} secondary={{ label: "Explore the products", href: "/products" }} scene={productScene[solution.product]}><Workspace slug={solution.product} className="a-ring" /></SplitHero>
+      <section className="section"><div className="wrap"><Intro tag="The outcome" lines={[solution.outcome]} /><CardTray items={solution.workflow.map((title) => ({ title, body: "" }))} columns={3} numbered /></div></section>
+      <section className="section"><div className="wrap"><CardTray items={solution.capabilities.map(([title, body], i) => ({ title, body, icon: icons[i] }))} columns={3} /></div></section>
+      <FinalCTA href={`/book-demo?product=${solution.product}`} title={`See Melorite with ${solution.audience.toLowerCase()} in mind`} text="Bring your current process and one recent example. We’ll focus the demo on the records, handoffs and decisions your team handles every day." />
+    </PageTransition>
+  );
 }

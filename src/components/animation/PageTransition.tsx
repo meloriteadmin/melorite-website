@@ -1,8 +1,4 @@
-/**
- * Animate only the route content as it enters. A document-level View Transition
- * snapshots fixed UI as well, which can make the persistent navbar appear to
- * reload even though the shared layout never unmounts.
- */
+/** Clears the white navigation bar on inner pages. The homepage hero sits under the bar instead. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  return <div className="page-enter">{children}</div>;
+  return <div className="page-top">{children}</div>;
 }

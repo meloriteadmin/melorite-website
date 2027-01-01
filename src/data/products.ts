@@ -33,7 +33,7 @@ export const products: Product[] = [
     kicker: "Sales teams",
   },
   {
-    id: "clinic", slug: "clinic", name: "Melo Clinic", short: "Clinic", menuLabel: "Clinic Software", icon: "Stethoscope",
+    id: "clinic", slug: "clinic", name: "MeloCare", short: "MeloCare", icon: "Stethoscope",
     summary: "Handle appointments, patient records, prescriptions and billing from one simple screen.",
     headline: ["Simplifying Clinic Operations.", "Enhancing Patient Care."],
     lead: "Appointments, records and billing, all on one simple screen.",

@@ -13,7 +13,7 @@ const MIN_FILL_MS = 2500;
 const MAX_AGE_MS = 1000 * 60 * 60 * 6;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
-const ENQUIRY_RECIPIENT = process.env.CONTACT_EMAIL ?? process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "meloriteadmin@gmail.com";
+const ENQUIRY_RECIPIENT = process.env.CONTACT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "admin@melorite.com";
 
 const hits = new Map<string, number[]>();
 function rateLimited(ip: string) {
@@ -72,9 +72,9 @@ async function sendEnquiryEmail(record: Record<string, unknown>) {
   const pass = process.env.SMTP_PASS;
   if (!host || !user || !pass) return false;
 
-  const port = Number(process.env.SMTP_PORT ?? 465);
+  const port = Number(process.env.SMTP_PORT || 465);
   const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
-  const transporter = nodemailer.createTransport({ host, port, secure, auth: { user, pass } });
+  const transporter = nodemailer.createTransport({ host, port, secure, auth: { user, pass }, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 });
   const typeLabel = labelFor(enquiryTypes, record.enquiryType);
   const name = cleanHeader(record.fullName);
   const fields = emailFields(record);
@@ -83,7 +83,7 @@ async function sendEnquiryEmail(record: Record<string, unknown>) {
   const html = `<div style="background:#f8f7f4;padding:32px;font-family:Arial,sans-serif;color:#111827"><div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden"><div style="padding:28px 32px;background:#111735"><p style="margin:0 0 8px;color:#a5a8ff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">New ${escapeHtml(typeLabel)}</p><h1 style="margin:0;font-size:26px;color:#fff">${escapeHtml(name)} sent an enquiry</h1></div><div style="padding:24px 32px"><table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table><div style="margin-top:20px;padding:18px;border-radius:12px;background:#f8fafc"><p style="margin:0 0 8px;color:#64748b;font-size:12px;font-weight:700;text-transform:uppercase">Message</p><p style="margin:0;line-height:1.65;white-space:pre-wrap">${escapeHtml(record.message || "No message provided.")}</p></div></div></div></div>`;
 
   await transporter.sendMail({
-    from: process.env.SMTP_FROM ?? `Melorite Website <${user}>`,
+    from: process.env.SMTP_FROM || `Melorite Website <${user}>`,
     to: ENQUIRY_RECIPIENT,
     replyTo: { name, address: String(record.workEmail) },
     subject: `[${cleanHeader(typeLabel)}] ${name} · ${cleanHeader(record.reference)}`,

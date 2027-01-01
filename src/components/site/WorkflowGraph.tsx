@@ -2,6 +2,7 @@
 
 import * as motion from "motion/react-m";
 import { BarChart3, Blocks, Check, GitBranch, LockKeyhole, Plug, UsersRound, type LucideIcon } from "lucide-react";
+import { MotionScope } from "@/components/animation/MotionScope";
 import { ScaleBox } from "@/components/product/Scenes";
 
 type N = { id: string; x: number; y: number; icon: LucideIcon; title: string; sub: string };
@@ -23,19 +24,19 @@ const path = (a: N, b: N) => {
 };
 
 /** A node-and-wire workflow canvas: unlike the product dashboards, this shows how custom work is *routed*. */
-export function WorkflowGraph() {
+function Graph() {
   return (
-    <div aria-label="Sample custom workflow: a request is reviewed, approved, sent to the customer and fed into portals, reports and integrations" className="glass glass-sheen rounded-[16px] p-2.5">
-      <div className="relative overflow-hidden rounded-[16px] border border-white/70 bg-white/35">
+    <div aria-label="Sample custom workflow: a request is reviewed, approved, sent to the customer and fed into portals, reports and integrations" className="rounded-2xl bg-white/40 p-2 backdrop-blur">
+      <div className="relative overflow-hidden rounded-xl bg-white">
         <ScaleBox w={900} h={400}>
           <svg viewBox="0 0 900 400" className="absolute inset-0 size-full">
             {edges.map(([a, b], i) => {
               const d = path(by[a], by[b]);
               return (
                 <g key={a + b}>
-                  <path d={d} fill="none" stroke="#5f63f2" strokeOpacity=".22" strokeWidth="2" />
-                  <path d={d} fill="none" stroke="#5f63f2" strokeOpacity=".7" strokeWidth="2" strokeDasharray="5 9" className="animate-dash" />
-                  <circle r="4.5" fill="#4b4fe0"><animateMotion dur={`${3 + (i % 3) * .5}s`} begin={`${i * .4}s`} repeatCount="indefinite" path={d} /></circle>
+                  <path d={d} fill="none" stroke="#3b62c6" strokeOpacity=".22" strokeWidth="2" />
+                  <path d={d} fill="none" stroke="#3b62c6" strokeOpacity=".7" strokeWidth="2" strokeDasharray="5 9" />
+                  <circle r="4.5" fill="#3b62c6"><animateMotion dur={`${3 + (i % 3) * .5}s`} begin={`${i * .4}s`} repeatCount="indefinite" path={d} /></circle>
                 </g>
               );
             })}
@@ -43,12 +44,16 @@ export function WorkflowGraph() {
           {nodes.map((n, i) => (
             <motion.div key={n.id} initial={{ opacity: 0, scale: .9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * .08, duration: .5 }}
               className="pane absolute flex items-center gap-3 px-3.5" style={{ left: n.x, top: n.y, width: W, height: H }}>
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-white to-[#dfe0ff] text-[#4b4fe0] shadow-[inset_0_1px_0_#fff,0_6px_14px_-8px_rgba(95,99,242,.7)]"><n.icon className="size-4" strokeWidth={1.9} /></span>
-              <div className="min-w-0"><p className="truncate text-[11.5px] font-semibold text-[#111735]">{n.title}</p><p className="truncate text-[9.5px] text-[#111735]/50">{n.sub}</p></div>
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#3b62c6] text-white"><n.icon className="size-4" strokeWidth={1.9} /></span>
+              <div className="min-w-0"><p className="truncate text-[11.5px] font-semibold text-[#131313]">{n.title}</p><p className="truncate text-[9.5px] text-[#131313]/65">{n.sub}</p></div>
             </motion.div>
           ))}
         </ScaleBox>
       </div>
     </div>
   );
+}
+
+export function WorkflowGraph() {
+  return <MotionScope><Graph /></MotionScope>;
 }

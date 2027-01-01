@@ -45,7 +45,7 @@ export const productDetails: Record<string, ProductDetail> = {
       { question: "Can the front desk manage appointments?", answer: "Yes. The appointment view is designed for booking, rescheduling and tracking visit status." },
       { question: "Can doctors see patient history?", answer: "Yes. Earlier visits, clinical notes and prescriptions can be reviewed from the patient record." },
       { question: "Does it support prescriptions and billing?", answer: "Prescription and billing workflows can be kept alongside the consultation record." },
-      { question: "Can it work for my type of clinic?", answer: "Melo Clinic is intended for general and specialty practices. We confirm the exact workflow during the demo." },
+      { question: "Can it work for my type of clinic?", answer: "MeloCare is intended for general and specialty practices. We confirm the exact workflow during the demo." },
       { question: "Can we manage more than one doctor or location?", answer: "Schedules and access can be planned for multiple doctors or locations during setup." },
       { question: "Can patients receive reminders?", answer: "Reminder workflows can be configured around appointments and relevant follow-ups." },
     ],

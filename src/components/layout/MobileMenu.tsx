@@ -1,14 +1,12 @@
 "use client";
 
-import { demoHrefForPath } from "@/lib/links";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, Menu } from "lucide-react";
 import { secondaryMenus } from "./MegaMenu";
 import { mainNav } from "@/data/navigation";
 import { menuProducts, productHref } from "@/data/products";
+import { demoHrefForPath } from "@/lib/links";
 import { Logo } from "@/components/shared/Logo";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -22,43 +20,30 @@ export function MobileMenu() {
     setOpen(false);
   }
   const close = () => setOpen(false);
+  const groups = mainNav.map((n) => ({
+    ...n,
+    links: n.menu === "products"
+      ? [...menuProducts.map((p) => [p.menuLabel ?? p.short, productHref(p.slug)]), ["All products", "/products"], ["Melorite platform", "/platform"]]
+      : n.menu ? secondaryMenus[n.menu].map(([label, href]) => [label, href]) : null,
+  }));
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <button type="button" aria-label="Open menu" className="grid size-12 place-items-center rounded-full text-[#111735] lg:hidden"><Menu className="size-5" /></button>
-      </SheetTrigger>
-      <SheetContent side="right" className="gap-0 border-l border-[#111735]/10 bg-[#ffffff] p-0 text-[#111735]" data-lenis-prevent>
-        <SheetHeader className="h-16 justify-center border-b border-[#111735]/10 px-5">
-          <SheetTitle asChild><span><Logo className="h-[22px]" /><span className="sr-only">Menu</span></span></SheetTitle>
+      <SheetTrigger asChild><button type="button" aria-label="Open menu" className="burger lg:hidden" /></SheetTrigger>
+      <SheetContent side="right" className="!max-w-none gap-0 border-0 bg-white p-0 sm:!max-w-[460px]" data-lenis-prevent>
+        <SheetHeader className="h-[var(--nav)] justify-center px-[var(--gutter)]">
+          <SheetTitle asChild><span><Logo className="h-[23px] md:h-[25px]" /><span className="sr-only">Menu</span></span></SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
         </SheetHeader>
-        <nav className="no-scrollbar flex-1 overflow-y-auto px-5 py-6" aria-label="Mobile">
-          <details className="group border-b border-[#111735]/10" open>
-            <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-[24px] font-bold tracking-[-.035em]">Products<ChevronDown className="size-5 transition-transform group-open:rotate-180" /></summary>
-            <ul className="pb-4 pl-2">
-              {menuProducts.map((p) => <li key={p.slug}><Link href={productHref(p.slug)} onClick={close} className="block py-2.5 text-[17px] text-[#111735]/65">{p.menuLabel ?? p.short}</Link></li>)}
-              <li><Link href="/products" onClick={close} className="block py-2.5 text-[17px] font-medium text-[#4b4fe0]">All products</Link></li>
-            </ul>
-          </details>
-          <ul>
-            {mainNav.filter((n) => n.menu !== "products").map((n) => (
-              <li key={n.href}>
-                {n.menu ? (
-                  <details className="group border-b border-[#111735]/10">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-[24px] font-bold tracking-[-.035em]">{n.label}<ChevronDown className="size-5 transition-transform group-open:rotate-180" /></summary>
-                    <div className="pb-4 pl-2">
-                      {secondaryMenus[n.menu as keyof typeof secondaryMenus].map(([label, href]) => <Link key={href} href={href} onClick={close} className="block py-2.5 text-[17px] text-[#111735]/65">{label}</Link>)}
-                    </div>
-                  </details>
-                ) : <Link href={n.href} onClick={close} className="block border-b border-[#111735]/10 py-3.5 text-[24px] font-bold tracking-[-.035em]">{n.label}</Link>}
-              </li>
-            ))}
-          </ul>
+        <nav className="faq no-scrollbar flex-1 content-start overflow-y-auto !gap-2 px-3 pb-4" aria-label="Mobile">
+          {groups.map((group) => group.links ? (
+            <details key={group.href} open={group.menu === "products"}>
+              <summary className="!text-[22px]"><span>{group.label}</span><i aria-hidden /></summary>
+              <ul className="grid gap-1 px-2 pb-2">{group.links.map(([label, href]) => <li key={href}><Link href={href} onClick={close} className="block rounded-xl bg-white px-4 py-3 text-[17px]">{label}</Link></li>)}</ul>
+            </details>
+          ) : <Link key={group.href} href={group.href} onClick={close} className="flex min-h-[72px] items-center rounded-2xl bg-tray px-5 text-[22px] font-medium tracking-[-.03em]">{group.label}</Link>)}
         </nav>
-        <div className="flex gap-3 border-t border-[#111735]/10 p-5">
-          <Link href={demoHrefForPath(pathname)} onClick={close} className="pill pill-dark flex-1">Book a demo</Link>
-        </div>
+        <div className="p-3"><Link href={demoHrefForPath(pathname)} onClick={close} className="btn btn-accent min-h-14 w-full">Book a demo</Link></div>
       </SheetContent>
     </Sheet>
   );

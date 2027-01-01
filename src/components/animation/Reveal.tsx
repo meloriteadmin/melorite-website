@@ -1,70 +1,28 @@
-"use client";
+import type { CSSProperties, HTMLAttributes } from "react";
 
-import * as motion from "motion/react-m";
+export type RevealKind = "up" | "card" | "right" | "left" | "pop" | "slide" | "grow";
+type RevealProps = HTMLAttributes<HTMLElement> & { delay?: number; kind?: RevealKind; as?: "div" | "article" | "li" | "section" | "header" };
 
-import { type HTMLMotionProps } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type HTMLAttributes } from "react";
-import { EASE, DURATION } from "@/lib/utils";
-
-type RevealProps = HTMLAttributes<HTMLDivElement> & {
-  delay?: number;
-  y?: number;
-  duration?: number;
-};
-
-/** Scroll-triggered fade-up: content eases in once, as it enters the viewport. A failsafe timer reveals it regardless. */
-export function Reveal({ delay = 0, y = 28, duration = 0.9, children, ...rest }: RevealProps) {
-  const { className = "", style, ...divProps } = rest;
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  const [pending, setPending] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.getBoundingClientRect().top < window.innerHeight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setPending(true);
-    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setShown(true); io.disconnect(); } }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
-    io.observe(el);
-    const failsafe = window.setTimeout(() => setShown(true), 4000);
-    return () => { io.disconnect(); window.clearTimeout(failsafe); };
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className={`reveal ${pending && !shown ? "reveal-pending" : ""} ${shown ? "reveal-in" : ""} ${className}`}
-      style={{ ...style, "--reveal-y": `${y}px`, "--reveal-d": `${delay}s`, "--reveal-t": `${duration}s` } as CSSProperties}
-      {...divProps}
-    >
-      {children}
-    </div>
-  );
+/** Scroll-triggered entrance. Works in server components: `MotionRoot` marks the element once it is on screen. */
+export function Reveal({ delay = 0, kind = "up", as: Tag = "div", style, children, ...rest }: RevealProps) {
+  return <Tag data-reveal={kind} style={delay ? ({ ...style, "--d": `${delay}s` } as CSSProperties) : style} {...rest}>{children}</Tag>;
 }
 
-/** Staggers direct `RevealItem` children as the group enters the viewport. */
-export function RevealGroup({ stagger = 0.08, delay = 0, amount = 0.2, children, ...rest }: HTMLMotionProps<"div"> & { stagger?: number; delay?: number; amount?: number }) {
+type Line = string | { text: string; soft?: boolean };
+/** Splits a heading into masked words that slide up one after another. The accessible text stays intact. */
+export function Words({ lines, play = "scroll", className = "" }: { lines: Line[]; play?: "scroll" | "load"; className?: string }) {
+  const parsed = lines.map((line) => (typeof line === "string" ? { text: line, soft: false } : line));
+  const words = parsed.map((line) => line.text.split(" "));
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function RevealItem({ y = 20, children, ...rest }: HTMLMotionProps<"div"> & { y?: number }) {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration: DURATION.reveal, ease: EASE } },
-      }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+    <span className={`words block ${play === "load" ? "a-words" : ""} ${className}`} {...(play === "scroll" ? { "data-reveal": "words" } : {})}>
+      {words.map((list, li) => {
+        const start = words.slice(0, li).reduce((sum, item) => sum + item.length, 0);
+        return (
+          <span key={li} className={`block ${parsed[li].soft ? "second" : ""}`}>
+            {list.map((word, i) => <span key={i}><span className="w"><span style={{ "--w": start + i } as CSSProperties}>{word}</span></span>{" "}</span>)}
+          </span>
+        );
+      })}
+    </span>
   );
 }

@@ -1,22 +1,47 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, Check, HeartHandshake, Layers, MessageCircle, Settings2, Sparkles, Users } from "lucide-react";
+import { Building2, HeartHandshake, Layers, MessageCircle, Rocket, Search, Settings2, Sparkles, Users } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { PageTransition } from "@/components/animation/PageTransition";
-import { Reveal } from "@/components/animation/Reveal";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import styles from "@/components/about/AboutDesign.module.css";
+import { Reveal, Words } from "@/components/animation/Reveal";
+import { FinalCTA } from "@/components/site/FinalCTA";
+import { CardTray, PairHero, SplitSection } from "@/components/site/sections";
+import { TiltedPair } from "@/components/visuals/MiniCards";
+import { Btn, Intro, Backdrop } from "@/components/ui/kit";
+
 export const metadata=pageMetadata('/company','About Melorite | Business Software Company','Meet Melorite, an Indian business software company building focused products for sales, real estate, clinics, agencies, commerce and AI calling.');
-function Geometry(){return <svg viewBox="0 0 600 450" fill="none" aria-hidden="true">{[0,1,2,3,4,5].map(i=><rect key={i} x={100+i*25} y={25+i*25} width={400-i*50} height={400-i*50} rx="8" stroke="currentColor" transform="rotate(45 300 225)"/>)}</svg>}
-export default function CompanyPage(){return <PageTransition><div className={styles.page}><Breadcrumbs items={[{name:'About Melorite'}]}/>
- <header className={styles.backdrop}><h1 className={styles.pageTitle}>About Melorite</h1><div className={styles.manifesto}>{[0,1,2,3].map(i=><i key={i} aria-hidden className={styles.corner}/>)}
-  {[['Software that understands the business.','Every business has its own rhythm. The people, conversations and small decisions that keep the day moving. We build software around that work, so growing teams can spend less time fitting into a system and more time doing what they do best.'],['We build for the everyday.','A lead that needs a follow-up. A patient arriving for a visit. A client waiting to approve the next piece of work. Melorite brings the right context into these moments, with focused products for sales, real estate, clinics, agencies, commerce and AI calling.'],['We build for the people using it.','Clear language. Familiar workflows. A next action that makes sense. We believe useful software should be easy to start with, practical to work in and supported by people who understand the process behind the screen.'],['We build for what comes next.','Start with the workspace your team needs today. As the business changes, add the right depth, connect the right records or shape a custom solution. The aim stays the same: keep the work clear, connected and manageable.']].map(([title,copy])=><Reveal key={title}><section><h2>{title}</h2><p>{copy}</p></section></Reveal>)}
- </div></header>
- <div className={styles.wrap}>
-  <section className={styles.section}><Reveal className={styles.center}><h2>People behind the product.<br/>People beside your team.</h2><p>Melorite is an Indian business software company. We bring product, setup and ongoing support into one conversation, grounded in how your business actually works.</p></Reveal><div className={styles.teamPanel}><div className={styles.teamCopy}><h3>The work starts<br/>with listening.</h3><p>We learn where information gets lost, which decisions slow the day down and what a better process would look like. Then we shape the setup around the people who will use it.</p><Link href="/contact" className="pill pill-dark">Meet us in a conversation<ArrowUpRight size={15}/></Link></div><div className={styles.teamArt}><Geometry/><div>{[[Users,'Your team'],[MessageCircle,'Our conversation'],[HeartHandshake,'Shared progress']].map(([Icon,label])=>{const I=Icon as typeof Users;return <span key={label as string}><I/>{label as string}</span>;})}</div></div></div></section>
-  <section className={styles.section}><div className={styles.heading}><h2>Focused on the business.<br/>Careful about the details.</h2><p>Different industries need different working views. The standard behind them stays consistent: be useful, stay understandable and keep the next step clear.</p></div><div className={styles.pillars}>{[[Layers,'Built for the business','Records and workflows shaped for the job, from sales pipelines and site visits to appointments, approvals and orders.'],[Settings2,'Practical by design','Clear ownership, controlled access and useful automation. Add what helps the process, without adding work for the team.'],[HeartHandshake,'Supported by people','Guided setup, onboarding and support after launch. A human conversation when the process needs a closer look.']].map(([Icon,title,copy])=>{const I=Icon as typeof Layers;return <Reveal key={title as string} className={styles.pillar}><I/><h3>{title as string}</h3><p>{copy as string}</p></Reveal>;})}</div></section>
-  <section className={styles.section}><Reveal className={styles.center}><h2>A clearer way to work.<br/>A little more room to grow.</h2></Reveal><div className={styles.split}><div className={styles.brandPanel}><Geometry/><Image src="/brand/melorite-wordmark-white.png" width={1913} height={394} alt="Melorite" className={styles.realLogo}/></div><div className={styles.principles}>{[[Sparkles,'Simple from the first day','Focused screens and familiar language help the team find its feet.'],[Layers,'Connected where it matters','Keep customers, records and decisions close to the work they belong to.'],[Users,'Human at the core','Your team shapes the setup. Your business sets the pace.']].map(([Icon,title,copy])=>{const I=Icon as typeof Check;return <div key={title as string}><I/><section><h3>{title as string}</h3><p>{copy as string}</p></section></div>;})}<Link className="pill pill-dark" href="/products">Explore the products<ArrowUpRight size={15}/></Link></div></div></section>
-  <section className={styles.section}><div className={styles.heading}><h2>From the first question<br/>to a working process.</h2><p>Thoughtful setup and support make the software useful beyond the demo. We stay close to the work as your team starts and settles in.</p></div><div className={styles.workCards}><Reveal className={styles.workCard}><div className={styles.processArt}>{[['01','Understand the workflow'],['02','Configure the workspace'],['03','Launch with the team']].map(([n,label])=><div key={n}><span>{n}</span>{label}<Check size={14}/></div>)}</div><div className={styles.workCardCopy}><h3>Prepared around your process.</h3><p>Understand, configure and launch. Agree the responsibilities and scope, then help the team get started with confidence.</p></div></Reveal><Reveal delay={.06} className={styles.workCard}><div className={styles.supportArt}>{[[MessageCircle,'Ask a question','A real conversation about the work.'],[HeartHandshake,'Keep improving','Support as your needs change.']].map(([Icon,title,copy])=>{const I=Icon as typeof Users;return <div key={title as string}><I/><h4>{title as string}</h4><p>{copy as string}</p></div>;})}</div><div className={styles.workCardCopy}><h3>Support that stays in the picture.</h3><p>Help after launch, sensible improvements and custom workflows when your business needs something beyond the standard product.</p></div></Reveal></div></section>
-  <section className={styles.vision}><p className="mb-6 text-[11px] uppercase tracking-[.14em] text-[#a294a8]">Our vision</p><h2>To give every growing business software that already understands how it works.</h2></section>
-  <section className={styles.closing}><Geometry/><div><h2>Let’s start<br/>with your business.</h2><p>Bring the process you want to improve. We’ll help you find the right product or the right way to build around it.</p><div className={styles.actions}><Link href="/book-demo" className="pill pill-dark">Book a demo</Link><Link href="/custom-solutions" className="pill pill-glass">Custom Solutions<ArrowUpRight size={14}/></Link></div></div></section>
- </div></div></PageTransition>}
+
+const beliefs = [
+  { icon: Users, title: "We build for the everyday", body: "A lead that needs a follow-up. A patient arriving for a visit. A client waiting to approve the next piece of work. Melorite brings the right context into these moments." },
+  { icon: Sparkles, title: "We build for the people using it", body: "Clear language. Familiar workflows. A next action that makes sense. Useful software should be easy to start with and practical to work in." },
+  { icon: Layers, title: "We build for what comes next", body: "Start with the workspace your team needs today. As the business changes, add depth, connect the right records or shape a custom solution." },
+];
+const details = [
+  { icon: Building2, title: "Built for the business", body: "Records and workflows shaped for the job, from sales pipelines and site visits to appointments, approvals and orders." },
+  { icon: Settings2, title: "Practical by design", body: "Clear ownership, controlled access and useful automation. Add what helps the process, without adding work for the team." },
+  { icon: HeartHandshake, title: "Supported by people", body: "Guided setup, onboarding and support after launch. A human conversation when the process needs a closer look." },
+];
+const steps = [
+  { icon: Search, title: "Understand the workflow", body: "We learn where information gets lost, which decisions slow the day down and what a better process would look like." },
+  { icon: Settings2, title: "Configure the workspace", body: "Agree the responsibilities and scope, then shape the setup around the people who will use it." },
+  { icon: Rocket, title: "Launch with the team", body: "Help the team get started with confidence, with focused screens and familiar language." },
+  { icon: MessageCircle, title: "Keep improving", body: "Help after launch, sensible improvements and custom workflows when your business needs something more." },
+];
+
+export default function CompanyPage() {
+  return (
+    <PageTransition>
+      <PairHero crumbs={[{ name: "About Melorite" }]} tag="About Melorite" lines={["Software that understands", "the business"]} body="Every business has its own rhythm. We build software around that work, so growing teams can spend more time doing what they do best." primary={{ label: "Meet the products", href: "/products" }} scene="peach">
+        <TiltedPair back="statement" front="followUp" width={260} />
+      </PairHero>
+      <section className="section">
+        <div className="wrap"><div className="mx-auto max-w-[940px] text-center"><Reveal><p className="tag">Who we are</p></Reveal><h2 className="t-h2 mt-5"><Words lines={["People behind the product,", { text: "people beside your team", soft: true }]} /></h2><Reveal className="t-body mx-auto mt-6 max-w-[62ch]">Melorite is an Indian business software company. We bring product, setup and ongoing support into one conversation, grounded in how your business actually works.</Reveal></div></div>
+      </section>
+      <section className="section !pt-0"><div className="wrap"><CardTray items={beliefs} columns={3} /></div></section>
+      <SplitSection tag="How we work" lines={["The work starts", "with listening"]} body="We learn where information gets lost, which decisions slow the day down and what a better process would look like. Then we shape the setup around the people who will use it." actions={<Btn href="/contact" arrow>Start a conversation</Btn>}>
+        <Backdrop scene="peach" className="grid min-h-[440px] place-items-center rounded-[24px]"><TiltedPair back="tags" front="record" /></Backdrop>
+      </SplitSection>
+      <section className="section"><div className="wrap"><Intro tag="What we care about" lines={["Focused on the business,", "careful about the details"]} body="Different industries need different working views. The standard behind them stays consistent: be useful, stay understandable and keep the next step clear." /><CardTray items={details} columns={3} /></div></section>
+      <section className="section"><div className="wrap"><Intro tag="Working together" lines={["From the first question", "to a working process"]} body="Thoughtful setup and support make the software useful beyond the demo. We stay close to the work as your team starts and settles in." /><CardTray items={steps} columns={4} /></div></section>
+      <FinalCTA title="Let’s start with your business" text="Bring the process you want to improve. We’ll help you find the right product or the right way to build around it." />
+    </PageTransition>
+  );
+}

@@ -7,20 +7,20 @@ const nextConfig: NextConfig = {
   experimental: { optimizePackageImports: ["lucide-react", "motion", "radix-ui"] },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   async headers() {
-    const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    // Logo and icon files keep their names when they change, so they are rechecked daily.
+    const brand = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     const security = [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
+      { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
     return [
       { source: "/:path*", headers: security },
-      { source: "/images/:path*", headers: immutable },
-      { source: "/brand/:path*", headers: immutable },
+      { source: "/brand/:path*", headers: brand },
     ];
   },
   async redirects() {

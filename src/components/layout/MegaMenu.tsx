@@ -25,7 +25,7 @@ export function ProductsMenu() {
           );
         })}
       </ul>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <div className="nav-extra mt-2 grid gap-2 sm:grid-cols-2">
         {[["All products", "/products"], ["Melorite platform", "/platform"]].map(([label, href]) => <NavigationMenuLink asChild key={href}><Link href={href} className="flex flex-row items-center justify-between rounded-xl bg-ink px-4 py-3 text-[15px] text-white transition-colors hover:bg-brand hover:text-white focus:bg-brand focus:text-white">{label}<ArrowUpRight className="size-4 text-white" /></Link></NavigationMenuLink>)}
       </div>
     </div>

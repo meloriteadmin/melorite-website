@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { mainNav } from "@/data/navigation";
@@ -18,13 +19,13 @@ export function Navbar() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
       <div className="wrap">
         <div className="nav-row">
-          <Link href="/" aria-label="Melorite home" className="justify-self-start rounded-md py-2"><NavLogo className="block h-[23px] w-auto md:h-[25px]" /></Link>
+          <Link href="/" aria-label="Melorite home" className="nav-logo justify-self-start rounded-md py-2"><NavLogo className="block h-[23px] w-auto md:h-[25px]" /></Link>
           <NavigationMenu aria-label="Main" className="hidden lg:flex" viewport>
             <NavigationMenuList className="gap-0">
-              {mainNav.map((item) => {
+              {mainNav.map((item, i) => {
                 const active = pathname.startsWith(item.href) || undefined;
                 return (
-                  <NavigationMenuItem key={item.href}>
+                  <NavigationMenuItem key={item.href} className="nav-item" style={{ "--d": `${0.08 + Math.abs(i - (mainNav.length - 1) / 2) * 0.1}s` } as CSSProperties}>
                     {item.menu ? (
                       <>
                         <NavigationMenuTrigger data-active={active} className="nav-link"><span>{item.label}</span></NavigationMenuTrigger>
@@ -38,7 +39,7 @@ export function Navbar() {
               })}
             </NavigationMenuList>
           </NavigationMenu>
-          <div className="col-start-3 flex items-center gap-2 justify-self-end">
+          <div className="col-start-3 nav-item flex items-center gap-2 justify-self-end" style={{ "--d": ".34s" } as CSSProperties}>
             <Link href={demoHrefForPath(pathname)} className="btn btn-accent hidden sm:inline-flex">Book a demo</Link>
             <MobileMenu />
           </div>
